@@ -75,7 +75,7 @@ for (const file of htmlFiles) {
   // Check internal links
   const hrefs = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
   for (const href of hrefs) {
-    if (href.startsWith('/_astro/') || href.startsWith('/brand/') || href === '/rss.xml' || href === '/sitemap-index.xml') {
+    if (href.startsWith('/_astro/') || href.startsWith('/brand/') || href === '/rss.xml' || href === '/sitemap-index.xml' || href === '/sitemap.xml') {
       const target = path.join(distDir, href.slice(1));
       if (!fs.existsSync(target)) linkIssues.push(`${rel} -> ${href} (missing asset)`);
       continue;
@@ -101,6 +101,7 @@ const brandAssets = [
   'brand/apple-touch-icon.png',
   'brand/og-cover.png',
   'robots.txt',
+  'sitemap.xml',
   'sitemap-index.xml',
   'rss.xml',
   'pagefind/pagefind-ui.js'
