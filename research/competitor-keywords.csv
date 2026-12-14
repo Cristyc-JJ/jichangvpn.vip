@@ -1,0 +1,42 @@
+keyword,category,search_intent,source_site,priority
+机场推荐,核心词,信息查询/商业决策,both,P0
+机场排行榜,核心词,对比评估,both,P0
+机场评测,核心词,深度评估,both,P0
+稳定机场,核心词,商业决策,both,P0
+靠谱机场,核心词,商业决策,both,P0
+便宜机场,核心词,价格筛选,both,P0
+高性价比机场,核心词,商业决策,both,P0
+专线机场,商业词,线路筛选,both,P0
+月付机场,商业词,周期筛选,both,P0
+机场套餐价格,商业词,价格对比,both,P0
+2026年机场推荐,长尾词,时效榜单,both,P0
+IPLC专线机场,技术商业词,线路筛选,both,P1
+IEPL专线机场,技术商业词,线路筛选,both,P1
+BGP中转机场,技术商业词,线路筛选,both,P1
+机场流量倍率,选购问题,概念科普,both,P1
+不限设备数机场,商业词,需求筛选,jichangssr.vip,P1
+不限时流量套餐,商业词,需求筛选,both,P1
+机场怎么选,选购问题,决策指南,both,P0
+月付和年付机场哪个好,选购问题,周期决策,both,P1
+IEPL和IPLC有什么区别,技术词,原理对比,both,P1
+Clash Verge Rev 教程,教程词,客户端配置,both,P1
+Shadowrocket 订阅教程,教程词,iOS配置,both,P1
+sing-box 配置教程,教程词,客户端配置,both,P1
+Mihomo 内核规则,教程词,进阶配置,both,P1
+TUN模式与系统代理区别,技术词,原理解析,both,P1
+订阅更新失败怎么办,排障词,故障排查,both,P1
+节点超时排查,排障词,故障排查,both,P1
+DNS泄漏诊断,排障词,故障排查,jichangssr.vip,P1
+晚高峰卡顿丢包,排障词,网络诊断,both,P1
+边缘节点,品牌词,品牌评测,both,P0
+极连云,品牌词,品牌评测,both,P1
+光年梯,品牌词,品牌评测,both,P1
+速界,品牌词,品牌评测,both,P1
+快狸,品牌词,品牌评测,both,P1
+可信云,品牌词,品牌评测,both,P1
+云界线,品牌词,品牌评测,both,P1
+大佬云,品牌词,品牌评测,both,P1
+环球梯,品牌词,品牌评测,both,P1
+闪电鼠,品牌词,品牌评测,both,P1
+榴莲云,品牌词,品牌评测,both,P1
+神行加速,品牌词,品牌评测,both,P1

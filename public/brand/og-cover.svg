@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场VPN 2026-2027 机场推荐与网络服务档案馆">
+  <defs>
+    <linearGradient id="og-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="60%" stop-color="#F0F4F8"/>
+      <stop offset="100%" stop-color="#E6EEF6"/>
+    </linearGradient>
+    <linearGradient id="og-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <!-- Subtle architectural grid -->
+  <g stroke="#CBD5E1" stroke-width="1" opacity="0.45">
+    <line x1="80" y1="0" x2="80" y2="630"/>
+    <line x1="1120" y1="0" x2="1120" y2="630"/>
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+  </g>
+  <!-- Top editorial bar -->
+  <rect x="80" y="56" width="16" height="16" rx="4" fill="#EA580C"/>
+  <text x="108" y="69" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" font-weight="700" fill="#111827" letter-spacing="2">JICHANGVPN.VIP · ISSUE 2026-2027</text>
+  <!-- Emblem on right -->
+  <g transform="translate(860, 155)">
+    <rect x="0" y="0" width="240" height="240" rx="44" fill="#FFFFFF" stroke="#111827" stroke-width="4"/>
+    <path d="M56 172 L112 64" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
+    <path d="M98 182 L154 74" stroke="url(#og-accent)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M72 132 H184" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 10"/>
+    <circle cx="112" cy="64" r="14" fill="#1D4ED8"/>
+    <circle cx="154" cy="74" r="13" fill="#0D9488"/>
+    <circle cx="56" cy="172" r="13" fill="#111827"/>
+    <circle cx="188" cy="132" r="16" fill="#EA580C"/>
+  </g>
+  <!-- Main Headline -->
+  <text x="80" y="210" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="68" font-weight="900" fill="#111827">机场<tspan fill="#1D4ED8">VPN</tspan></text>
+  <text x="80" y="295" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#1E293B">2026-2027 机场推荐与VPN指南</text>
+  <text x="80" y="365" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" fill="#475569">12家机场品牌档案 · 套餐价格对比 · 客户端配置 · 网络知识库</text>
+  <!-- Bottom tags -->
+  <rect x="80" y="430" width="180" height="44" rx="8" fill="#1D4ED8"/>
+  <text x="170" y="459" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">机场推荐</text>
+  <rect x="276" y="430" width="180" height="44" rx="8" fill="#0D9488"/>
+  <text x="366" y="459" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">VPN推荐</text>
+  <rect x="472" y="430" width="180" height="44" rx="8" fill="#111827"/>
+  <text x="562" y="459" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">梯子指南</text>
+</svg>

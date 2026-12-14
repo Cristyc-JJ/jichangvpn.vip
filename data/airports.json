@@ -1,0 +1,807 @@
+[
+  {
+    "id": "01",
+    "slug": "bianyuan-jiedian",
+    "name": "边缘节点",
+    "englishName": "EdgeNova",
+    "featured": true,
+    "featuredLabel": "全站唯一重点主推 · 商业推广合作",
+    "archiveCode": "ARC-01",
+    "logoType": "品牌官方 Logo",
+    "monogram": "ED",
+    "accentColor": "#1D4ED8",
+    "officialEntry": "https://cristyc.edgenovaaff.cc/",
+    "registerUrl": "https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9",
+    "portalTitle": "edgenova 线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 最近核验 2026-12-14",
+    "summary": "边缘节点（EdgeNova）为机场VPN全站唯一重点主推品牌。其公开注册入口返回 HTTP 200 线路检测与注册页，内部具体套餐价格、流量倍率及节点清单需登录面板后确认，本站已明确标注待核验项并披露推广合作关系。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "Stash",
+      "sing-box",
+      "v2rayN",
+      "v2rayNG"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "注册链接已嵌入专属邀请码 WWiIvxL9；额外优惠活动以注册后面板公告为准。",
+    "features": [
+      "全站唯一编辑重点主推品牌，提供专属注册入口与持续更新追踪",
+      "公开入口支持线路检测引导，减少域名更换导致的失联风险",
+      "建议新用户优先查看面板内最短周期套餐与流量倍率说明"
+    ],
+    "limitations": [
+      "公开注册页未直接展示免登录套餐价目表，需注册登录后核对",
+      "具体节点数量、晚高峰表现与流媒体解锁能力以实际面板说明与用户自测为准"
+    ],
+    "suitableFor": [
+      "优先考虑本站主推入口的新手与进阶用户",
+      "希望通过标准通用订阅客户端接入的用户"
+    ],
+    "pros": [
+      "独立线路检测引导页可正常访问（HTTP 200）",
+      "本站持续跟踪其公开入口可用性与资料更新"
+    ],
+    "cons": [
+      "未登录状态下套餐详情未公开，购买前需自行登录核对周期与退款规则"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "为什么边缘节点的部分套餐价格标注为「待核验」？",
+        "a": "因为其注册入口采用先检测线路并引导登录注册的面板机制，未登录状态下无法直接抓取官方实时价格表。本站坚持不编造未直接核实的价格数字。"
+      },
+      {
+        "q": "边缘节点与本站是什么关系？",
+        "a": "边缘节点是机场VPN全站唯一重点主推品牌，点击注册链接包含商业推广标识（code=WWiIvxL9），本站已在页面显著位置予以披露。"
+      }
+    ],
+    "portalLabel": "边缘节点官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/bianyuan-jiedian.webp"
+  },
+  {
+    "id": "02",
+    "slug": "jilianyun",
+    "name": "极连云",
+    "englishName": "JiLianYun",
+    "featured": false,
+    "featuredLabel": "收录档案 #02",
+    "archiveCode": "ARC-02",
+    "logoType": "品牌官方 Logo",
+    "monogram": "JL",
+    "accentColor": "#0D9488",
+    "officialEntry": "https://vipmjj01.jlyvipaff.com/",
+    "registerUrl": "https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5",
+    "portalTitle": "线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "极连云为本站收录的 12 家机场品牌之一（收录顺序 #02，非性能排名）。公开入口提供线路检测跳转页，具体套餐价位、倍率与协议支持需登录后核对。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "sing-box",
+      "v2rayN"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口链接含邀请参数 code=Uc4Y2yl5，优惠细则以面板内部公告为准。",
+    "features": [
+      "独立线路检测域名可访问",
+      "纳入本站 12 家机场品牌长期跟踪档案"
+    ],
+    "limitations": [
+      "未登录前无公开价目表与节点清单",
+      "不支持直接预览具体倍率与设备限制"
+    ],
+    "suitableFor": [
+      "横向对比多品牌注册入口与面板可用性的用户"
+    ],
+    "pros": [
+      "公开入口响应正常（HTTP 200）",
+      "入口结构简洁，支持直接跳转注册"
+    ],
+    "cons": [
+      "公开信息较少，付款前需仔细核对面板内的服务条款与退款政策"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "极连云在本站的排序代表性能第二吗？",
+        "a": "不代表。除唯一重点主推品牌「边缘节点」外，其余 11 家品牌均按用户提供的收录顺序建档展示，不构成客观性能排名。"
+      }
+    ],
+    "portalLabel": "极连云官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/jilianyun.webp"
+  },
+  {
+    "id": "03",
+    "slug": "guangnianti",
+    "name": "光年梯",
+    "englishName": "GuangNianTi",
+    "featured": false,
+    "featuredLabel": "收录档案 #03",
+    "archiveCode": "ARC-03",
+    "logoType": "品牌官方 Logo",
+    "monogram": "GN",
+    "accentColor": "#0F766E",
+    "officialEntry": "https://gnt001.gntvipaff.cc/",
+    "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=5bgItxnH",
+    "portalTitle": "线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "光年梯为本站收录档案 #03 品牌。公开地址返回 HTTP 200 线路检测页面，套餐配置、流量倍率及订阅协议需注册后在用户中心查看。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "Stash",
+      "v2rayN"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 5bgItxnH，具体折扣以面板结算页为准。",
+    "features": [
+      "公开入口 HTTP 200 可达",
+      "支持标准注册流程入口引导"
+    ],
+    "limitations": [
+      "免登录页面未公示节点分布与价格梯度"
+    ],
+    "suitableFor": [
+      "需要多品牌备选对比的用户"
+    ],
+    "pros": [
+      "线路检测引导页正常加载"
+    ],
+    "cons": [
+      "内部参数待核验，不建议未核实前直接选择长周期套餐"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "购买光年梯前应重点确认什么？",
+        "a": "登录面板后优先确认月付价格、流量重置日、是否存在高倍率节点以及客服工单响应方式。"
+      }
+    ],
+    "portalLabel": "光年梯官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/guangnianti.webp"
+  },
+  {
+    "id": "04",
+    "slug": "sujie",
+    "name": "速界",
+    "englishName": "SpeedWorld",
+    "featured": false,
+    "featuredLabel": "收录档案 #04",
+    "archiveCode": "ARC-04",
+    "logoType": "品牌官方 Logo",
+    "monogram": "SJ",
+    "accentColor": "#2563EB",
+    "officialEntry": "https://wudaogang.speedworldaff.com/",
+    "registerUrl": "https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY",
+    "portalTitle": "速界 线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "速界为本站收录档案 #04 品牌，其公开入口页面标题明确标识为「速界 线路检测」，直达注册路由。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "sing-box",
+      "v2rayNG"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "注册入口附带邀请参数 HOJbbjuY。",
+    "features": [
+      "公开页面标题明确标识品牌名称「速界」",
+      "直达注册页路由（#/register）"
+    ],
+    "limitations": [
+      "套餐明细与线路类型未在免登录页面披露"
+    ],
+    "suitableFor": [
+      "关注注册直达与多品牌存档检索的用户"
+    ],
+    "pros": [
+      "入口品牌辨识度明确，HTTP 200 正常响应"
+    ],
+    "cons": [
+      "需登录后才能核实节点与套餐细节"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "速界的公开入口能直接看到价格吗？",
+        "a": "不能，免登录仅展示线路检测与注册界面，价格与流量细则需登录后查看。"
+      }
+    ],
+    "portalLabel": "速界官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/sujie.webp"
+  },
+  {
+    "id": "05",
+    "slug": "kuaili",
+    "name": "快狸",
+    "englishName": "KuaiLi",
+    "featured": false,
+    "featuredLabel": "收录档案 #05",
+    "archiveCode": "ARC-05",
+    "logoType": "品牌官方 Logo",
+    "monogram": "KL",
+    "accentColor": "#EA580C",
+    "officialEntry": "https://yj2081.kuailiaff.com/",
+    "registerUrl": "https://yj2081.kuailiaff.com/#/register?code=531W9eSU",
+    "portalTitle": "快狸 线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "快狸为本站收录档案 #05 品牌，公开注册入口显示「快狸 线路检测」，返回 HTTP 200 状态，内部套餐数据待登录后核验。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "Stash",
+      "FlClash"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "注册链接附带邀请码 531W9eSU。",
+    "features": [
+      "入口标题包含明确品牌标识",
+      "支持快速跳转注册页"
+    ],
+    "limitations": [
+      "未公开节点地区、倍率及并发设备数"
+    ],
+    "suitableFor": [
+      "进行多品牌资料留档与入口核查的用户"
+    ],
+    "pros": [
+      "公开注册页可用性正常"
+    ],
+    "cons": [
+      "免登录信息有限，需要结合面板条款判断"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "快狸支持哪些客户端？",
+        "a": "具体订阅格式需登录面板后确认，通常机场面板支持 Clash/Mihomo、Shadowrocket 与 sing-box 通用或转换订阅。"
+      }
+    ],
+    "portalLabel": "快狸官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/kuaili.webp"
+  },
+  {
+    "id": "06",
+    "slug": "kexinyun",
+    "name": "可信云",
+    "englishName": "Kosing",
+    "featured": false,
+    "featuredLabel": "收录档案 #06",
+    "archiveCode": "ARC-06",
+    "logoType": "品牌官方 Logo",
+    "monogram": "KX",
+    "accentColor": "#0284C7",
+    "officialEntry": "https://shadow_vps.kosingaff.com/",
+    "registerUrl": "https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx",
+    "portalTitle": "可信云 线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "可信云为本站收录档案 #06 品牌，公开页面标题为「可信云 线路检测」，通过注册入口提供服务接入。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "sing-box",
+      "Hiddify"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "注册入口附带邀请码 R2ekQaIx。",
+    "features": [
+      "页面标题明确显示「可信云 线路检测」",
+      "HTTP 200 正常响应"
+    ],
+    "limitations": [
+      "未登录时无法核对套餐档位与协议详情"
+    ],
+    "suitableFor": [
+      "需要备选机场入口存档的用户"
+    ],
+    "pros": [
+      "入口响应稳定，品牌名称清晰"
+    ],
+    "cons": [
+      "公开资料较少，需注册后查看具体购买条件"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "可信云的域名为什么包含 aff？",
+        "a": "这是机场常见的推广分流域名形式，用于避免主域名被屏蔽并记录来源标识。"
+      }
+    ],
+    "portalLabel": "可信云官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/kexinyun.webp"
+  },
+  {
+    "id": "07",
+    "slug": "yunjiexian",
+    "name": "云界线",
+    "englishName": "YunJieXian",
+    "featured": false,
+    "featuredLabel": "收录档案 #07",
+    "archiveCode": "ARC-07",
+    "logoType": "品牌官方 Logo",
+    "monogram": "YJ",
+    "accentColor": "#4F46E5",
+    "officialEntry": "https://youxia01.yunjiexianaff.com/",
+    "registerUrl": "https://youxia01.yunjiexianaff.com/#/?code=XSJTV7XT",
+    "portalTitle": "线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "云界线为本站收录档案 #07 品牌，公开入口返回 HTTP 200 线路检测页面，具体套餐与线路规格待登录后查看。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "v2rayN",
+      "v2rayNG"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 XSJTV7XT。",
+    "features": [
+      "独立线路检测引导页正常可达",
+      "纳入本站 12 家品牌更新监控"
+    ],
+    "limitations": [
+      "公开页未展示价格及节点信息"
+    ],
+    "suitableFor": [
+      "对比多个机场入口与面板规则的用户"
+    ],
+    "pros": [
+      "入口访问正常（HTTP 200）"
+    ],
+    "cons": [
+      "所有套餐与线路字段均需登录后确认"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "本站如何核验云界线的资料？",
+        "a": "当前已核验其公开入口可达性与 HTTP 状态，未登录不可见的内部套餐字段均如实标注为待核验。"
+      }
+    ],
+    "portalLabel": "云界线官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/yunjiexian.webp"
+  },
+  {
+    "id": "08",
+    "slug": "dalaoyun",
+    "name": "大佬云",
+    "englishName": "DaLaoYun",
+    "featured": false,
+    "featuredLabel": "收录档案 #08",
+    "archiveCode": "ARC-08",
+    "logoType": "品牌官方 Logo",
+    "monogram": "DL",
+    "accentColor": "#1E293B",
+    "officialEntry": "https://liu01.dalaoyunaff.com/",
+    "registerUrl": "https://liu01.dalaoyunaff.com/#/?code=LqIwc3Nf",
+    "portalTitle": "大佬云线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "大佬云为本站收录档案 #08 品牌，公开入口标题显示「大佬云线路检测」，返回 HTTP 200 状态。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "Stash",
+      "v2rayN"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 LqIwc3Nf。",
+    "features": [
+      "页面标题包含品牌名「大佬云」",
+      "支持线路检测分流"
+    ],
+    "limitations": [
+      "免登录状态下不公开套餐价格与流量倍率"
+    ],
+    "suitableFor": [
+      "查找大佬云官方入口与品牌档案的用户"
+    ],
+    "pros": [
+      "入口正常可用且品牌标识明确"
+    ],
+    "cons": [
+      "购买前需自行登录核实套餐周期与服务条款"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "大佬云是否提供免费试用？",
+        "a": "未公开，需登录后在面板商店或公告栏查看当前是否开放试用或体验套餐。"
+      }
+    ],
+    "portalLabel": "大佬云官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/dalaoyun.webp"
+  },
+  {
+    "id": "09",
+    "slug": "huanqiuti",
+    "name": "环球梯",
+    "englishName": "HuanQiuTi",
+    "featured": false,
+    "featuredLabel": "收录档案 #09",
+    "archiveCode": "ARC-09",
+    "logoType": "品牌官方 Logo",
+    "monogram": "HQ",
+    "accentColor": "#0369A1",
+    "officialEntry": "https://123pps01.huanqiutiaff.com/",
+    "registerUrl": "https://123pps01.huanqiutiaff.com/#/?code=1T3PsUTF",
+    "portalTitle": "环球梯线路线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "环球梯为本站收录档案 #09 品牌，公开入口返回 HTTP 200 状态，标题显示「环球梯线路线路检测」。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "sing-box",
+      "v2rayNG"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 1T3PsUTF。",
+    "features": [
+      "公开页面明确标识「环球梯」",
+      "HTTP 200 正常访问"
+    ],
+    "limitations": [
+      "内部面板套餐与节点数未公开"
+    ],
+    "suitableFor": [
+      "检索环球梯最新入口与选购注意事项的用户"
+    ],
+    "pros": [
+      "入口可达性与品牌识别正常"
+    ],
+    "cons": [
+      "缺乏免登录价目展示，需注册后查看"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "如何判断环球梯是否适合自己？",
+        "a": "建议先对照本站「付款前必查清单」，登录后核对月付起步价、流量倍率与支持的客户端协议再做决定。"
+      }
+    ],
+    "portalLabel": "环球梯官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/huanqiuti.webp"
+  },
+  {
+    "id": "10",
+    "slug": "shandianshu",
+    "name": "闪电鼠",
+    "englishName": "ShanDianShu",
+    "featured": false,
+    "featuredLabel": "收录档案 #10",
+    "archiveCode": "ARC-10",
+    "logoType": "品牌官方 Logo",
+    "monogram": "SD",
+    "accentColor": "#D97706",
+    "officialEntry": "https://eothvip01.shandianshuaff.com/",
+    "registerUrl": "https://eothvip01.shandianshuaff.com/#/?code=EfJpujr9",
+    "portalTitle": "闪电鼠线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "闪电鼠为本站收录档案 #10 品牌，公开注册入口返回 HTTP 200，标题为「闪电鼠线路检测」。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "Stash",
+      "Hiddify"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 EfJpujr9。",
+    "features": [
+      "入口标题明确显示「闪电鼠线路检测」",
+      "支持通过检测页接入注册面板"
+    ],
+    "limitations": [
+      "未公开具体套餐与节点地区数量"
+    ],
+    "suitableFor": [
+      "查找闪电鼠入口并希望按流程核验的用户"
+    ],
+    "pros": [
+      "入口访问正常，品牌标识清晰"
+    ],
+    "cons": [
+      "需登录面板才能查看真实价格与线路类型"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "闪电鼠支持哪些操作系统？",
+        "a": "机场服务通常通过通用代理客户端支持 Windows、macOS、iOS 与 Android，具体协议兼容性需登录后在订阅页确认。"
+      }
+    ],
+    "portalLabel": "闪电鼠官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/shandianshu.webp"
+  },
+  {
+    "id": "11",
+    "slug": "liulianyun",
+    "name": "榴莲云",
+    "englishName": "LiuLianYun",
+    "featured": false,
+    "featuredLabel": "收录档案 #11",
+    "archiveCode": "ARC-11",
+    "logoType": "品牌官方 Logo",
+    "monogram": "LL",
+    "accentColor": "#059669",
+    "officialEntry": "http://853vip01.liulianyunaff.com/",
+    "registerUrl": "http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v",
+    "portalTitle": "榴莲云线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "榴莲云为本站收录档案 #11 品牌，原始收录入口为 HTTP 协议地址，实测返回 200，页面标题为「榴莲云线路检测」。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "v2rayN",
+      "v2rayNG"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 cFwn3C3v。",
+    "features": [
+      "页面标题明确显示「榴莲云线路检测」",
+      "公开入口可正常打开"
+    ],
+    "limitations": [
+      "原始入口采用 HTTP 协议而非 HTTPS，建议在跳转到实际面板后注意地址栏加密状态",
+      "未公开免登录套餐表"
+    ],
+    "suitableFor": [
+      "查找榴莲云原始入口与档案记录的用户"
+    ],
+    "pros": [
+      "入口响应 200，品牌名称清晰"
+    ],
+    "cons": [
+      "入口为 HTTP 明文引导页，且内部套餐待核验"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "为什么榴莲云的入口链接是 http:// 开头？",
+        "a": "这是用户提供的原始线路检测入口协议。在跳转到注册或登录面板时，建议优先确认最终面板是否已启用 HTTPS 加密。"
+      }
+    ],
+    "portalLabel": "榴莲云官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/liulianyun.webp"
+  },
+  {
+    "id": "12",
+    "slug": "shenxingjiasu",
+    "name": "神行加速",
+    "englishName": "ShenXing",
+    "featured": false,
+    "featuredLabel": "收录档案 #12",
+    "archiveCode": "ARC-12",
+    "logoType": "品牌官方 Logo",
+    "monogram": "SX",
+    "accentColor": "#334155",
+    "officialEntry": "https://fugui0077.shenxingaff.com/",
+    "registerUrl": "https://fugui0077.shenxingaff.com/#/?code=5L345JjO",
+    "portalTitle": "线路检测",
+    "httpStatus": 200,
+    "verifiedAt": "2026-12-14",
+    "verificationStatus": "注册入口可访问 · 套餐信息待核实",
+    "summary": "神行加速为本站收录档案 #12 品牌，公开入口返回 HTTP 200 线路检测页面，具体套餐方案与协议细节需登录后确认。",
+    "planName": "套餐详情需登录后在面板商店查看",
+    "planPrice": "套餐信息待核实",
+    "monthlyTraffic": "以登录后面板展示为准",
+    "trafficCycle": "支持周期登录后确认",
+    "trafficMultiplier": "倍率规则登录后确认",
+    "lineType": "线路信息未公开",
+    "nodeRegions": "节点列表登录后可见",
+    "protocols": "协议清单登录后核对",
+    "clients": [
+      "Clash Verge Rev",
+      "Shadowrocket",
+      "sing-box",
+      "v2rayN"
+    ],
+    "concurrentDevices": "设备限制以面板条款为准",
+    "promoInfo": "入口含邀请码 5L345JjO。",
+    "features": [
+      "公开线路检测引导页 HTTP 200 可达",
+      "纳入本站 12 家品牌资料档案库"
+    ],
+    "limitations": [
+      "未登录状态下套餐价格、倍率与节点分布未公开"
+    ],
+    "suitableFor": [
+      "进行 12 家品牌完整归档比对的用户"
+    ],
+    "pros": [
+      "入口 HTTPS 访问正常"
+    ],
+    "cons": [
+      "公开参数有限，购买前务必在面板内确认周期与流量规则"
+    ],
+    "dataSources": [
+      "官方公开入口核验（2026-12-14）",
+      "用户提供原始收录资料"
+    ],
+    "faq": [
+      {
+        "q": "神行加速是否支持短期试错？",
+        "a": "具体是否提供月付或按量套餐需登录面板后核实，本站建议首次使用任意机场均优先选择最短周期。"
+      }
+    ],
+    "portalLabel": "神行加速官方注册入口",
+    "entryStatusLabel": "注册入口可访问",
+    "planStatusLabel": "套餐信息待核实",
+    "lineStatusLabel": "线路信息未公开",
+    "logoUrl": "/brand/airports/shenxingjiasu.webp"
+  }
+]

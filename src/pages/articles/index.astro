@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+const categories = ['全部', '机场选购', 'VPN与工具', '客户端教程', '网络技术与排障'] as const;
+
+const enriched = articles.map((a) => {
+  const chars = (a.body ?? '').replace(/```[\s\S]*?```/g, '').match(/[\u4e00-\u9fff]/g)?.length ?? 0;
+  const mins = Math.max(3, Math.ceil(chars / 450));
+  return { ...a, chars, mins };
+});
+
+const pillar = enriched.find((a) => a.id === '2026-2027-airport-guide');
+const listItems = enriched.filter((a) => a.id !== '2026-2027-airport-guide');
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '深度文章目录', url: '/articles/' }
+];
+---
+
+<BaseLayout
+  title="深度文章与技术指南目录（机场选购、VPN、客户端与排障） | 机场VPN"
+  description="机场VPN全站独立文章总览：涵盖2026-2027机场推荐指南、VPN与机场区别、Clash Verge Rev / Shadowrocket / Stash教程与网络排障。"
+  canonicalPath="/articles/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">EDITORIAL ARCHIVE · {articles.length} 篇独立文章</span>
+      <h1 class="section-title">深度文章与技术教程目录</h1>
+      <p class="section-lead">按主题分类检索，所有文章均具备独立结构、对比表格与操作验证步骤。</p>
+
+      {pillar && (
+        <article class="pillar-spotlight">
+          <div class="pillar-spotlight__meta">
+            <span class="archive-tag archive-tag--coral">核心支柱长文</span>
+            <span>约 {pillar.mins} 分钟阅读 · {pillar.chars} 字</span>
+          </div>
+          <h2><a href={`/articles/${pillar.id}/`}>{pillar.data.title}</a></h2>
+          <p>{pillar.data.description}</p>
+          <a href={`/articles/${pillar.id}/`} class="btn btn--primary btn--sm">阅读完整指南 →</a>
+        </article>
+      )}
+
+      <div class="art-controls">
+        <div class="art-tabs" role="tablist" aria-label="文章分类筛选">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['art-tab', { 'is-active': idx === 0 }]}
+              data-cat={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <input id="art-search" type="search" placeholder="搜索文章标题或关键词..." />
+      </div>
+
+      <div class="art-list" id="art-list">
+        {listItems.map((art) => (
+          <article
+            class="art-row"
+            data-cat={art.data.category}
+            data-text={`${art.data.title} ${art.data.description}`.toLowerCase()}
+          >
+            <div class="art-row__main">
+              <div class="art-row__meta">
+                <span class="archive-tag archive-tag--cobalt">{art.data.category}</span>
+                <span>约 {art.mins} 分钟 · {art.chars} 字</span>
+                <time datetime={art.data.updatedAt}>{art.data.updatedAt}</time>
+              </div>
+              <h3><a href={`/articles/${art.id}/`}>{art.data.title}</a></h3>
+              <p>{art.data.description}</p>
+            </div>
+            <a href={`/articles/${art.id}/`} class="btn btn--outline btn--sm">阅读 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll('.art-tab');
+  const searchInput = document.getElementById('art-search') as HTMLInputElement | null;
+  const rows = document.querySelectorAll('.art-row');
+  let activeCat = '全部';
+
+  function filterArticles() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    rows.forEach((el) => {
+      const node = el as HTMLElement;
+      const cat = node.dataset.cat || '';
+      const text = node.dataset.text || '';
+      const catOk = activeCat === '全部' || cat === activeCat;
+      const qOk = !q || text.includes(q);
+      node.style.display = catOk && qOk ? 'flex' : 'none';
+    });
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabs.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeCat = (btn as HTMLElement).dataset.cat || '全部';
+      filterArticles();
+    });
+  });
+
+  searchInput?.addEventListener('input', filterArticles);
+</script>
+
+<style>
+  .pillar-spotlight {
+    margin-top: 1.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent-coral);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .pillar-spotlight__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .pillar-spotlight h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar-spotlight h2 a {
+    color: var(--ink-primary);
+  }
+
+  .art-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 1.75rem 1.25rem;
+  }
+
+  .art-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .art-tab {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-graphite);
+    cursor: pointer;
+  }
+
+  .art-tab.is-active {
+    background: var(--accent-cobalt);
+    border-color: var(--accent-cobalt);
+    color: #FFFFFF;
+  }
+
+  .art-controls input {
+    flex: 0 1 260px;
+    width: 100%;
+    padding: 0.58rem 0.85rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    font-size: 0.9rem;
+  }
+
+  .art-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .art-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.3rem;
+  }
+
+  .art-row__main {
+    flex: 1 1 480px;
+  }
+
+  .art-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .art-row h3 {
+    font-size: 1.08rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .art-row h3 a {
+    color: var(--ink-primary);
+  }
+
+  .art-row p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>

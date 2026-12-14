@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '常见问题 FAQ', url: '/faq/' }
+];
+
+const faqGroups = [
+  {
+    id: 'brands',
+    group: '一、机场选择与品牌核验',
+    items: [
+      { q: '机场VPN收录的 12 家品牌顺序是排行榜吗？', a: '不是。除「边缘节点」为全站唯一重点主推品牌外，其余 11 家均按用户提供的收录顺序建档展示，不代表客观性能排名。' },
+      { q: '为什么部分品牌在档案页中标注「套餐信息待核实」？', a: '由于 12 家品牌公开链接均为线路检测/注册引导页面，未登录账号前面板不展示实时套餐价格与节点清单。本站坚持只记录可直接核验的信息，不编造后台数字。' },
+      { q: '新手第一次购买机场建议买什么周期？', a: '建议优先选择月付或最短周期套餐进行试错，验证本地宽带与常用设备在晚高峰的连接表现后再考虑更长周期。' }
+    ]
+  },
+  {
+    id: 'pricing',
+    group: '二、套餐价格与流量倍率',
+    items: [
+      { q: '什么是机场流量倍率（如 1.5x、2x）？', a: '流量倍率指消耗 1GB 实际网络数据时，从套餐总流量中扣除的比例。例如使用 2x 倍率节点下载 1GB 文件，账户内会扣除 2GB 配额。' },
+      { q: '如何快速计算机场真实每 GB 成本？', a: '公式为：套餐价格 ÷（标称流量 ÷ 常用节点倍率）。您可以直接使用本站「实用工具中心」的每GB成本计算器实时换算。' },
+      { q: '不限时按量套餐适合什么人？', a: '适合月均流量低于 30GB、仅作备用线路或低频出差检索资料的用户；高频视频用户通常月付包月更划算。' }
+    ]
+  },
+  {
+    id: 'clients',
+    group: '三、VPN 与客户端配置',
+    items: [
+      { q: 'VPN 和机场有什么本质区别？', a: '传统商业 VPN 通常采用全局加密隧道（如 WireGuard / OpenVPN），客户端一体化程度高；机场基于分流代理协议（如 Shadowsocks / VLESS / Trojan / Hysteria2），搭配 Clash Verge Rev 或 Shadowrocket 可实现精细域名分流。' },
+      { q: 'Windows 和 macOS 目前推荐什么客户端？', a: '推荐开源社区维护的 Clash Verge Rev（基于 Mihomo 内核）或 sing-box / Hiddify。' },
+      { q: '为什么开启代理后浏览器能上，但终端或部分桌面软件不走代理？', a: '因为部分软件不遵循系统 HTTP/SOCKS 代理设置，需要在客户端中开启 TUN 虚拟网卡模式接管全局流量。' }
+    ]
+  },
+  {
+    id: 'troubleshoot',
+    group: '四、故障排查与网络线路',
+    items: [
+      { q: 'IPLC 和 IEPL 专线有什么区别？', a: 'IPLC 属于传统国际私有租用电路，IEPL 为基于以太网的专线形态；两者均旨在减少公网国际出口拥塞带来的抖动，具体路由质量仍取决于供应商实际带宽与入口节点。' },
+      { q: '订阅链接更新失败怎么办？', a: '请依次检查：1）是否开启了冲突的本地代理导致拉取订阅自身失败；2）系统时间是否准确；3）是否需要切换客户端 User-Agent 或使用备用订阅域名。' },
+      { q: '手机能连上但电脑连不上节点常见原因有哪些？', a: '最常见原因包括 Windows 系统时间偏差超过 90 秒（导致 TLS/VMess 握手失败）、系统代理被其他软件覆盖，或本地防火墙拦截了客户端核心进程。' }
+    ]
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) =>
+    g.items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a }
+    }))
+  )
+};
+---
+
+<BaseLayout
+  title="常见问题 FAQ：机场选择、流量倍率、VPN对比与客户端排障 | 机场VPN"
+  description="汇总机场推荐、套餐价格与倍率换算、VPN和机场区别、Clash Verge Rev / Shadowrocket 配置与常见故障排查问答。"
+  canonicalPath="/faq/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={faqSchema}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container faq-shell">
+      <div class="faq-head">
+        <span class="section-kicker">FAQ CENTER · 常见问题</span>
+        <h1 class="section-title">机场与 VPN 选购及排障常见问题</h1>
+        <p class="faq-lead">按主题分类整理的实用问答，支持下方关键词过滤或跳转到 <a href="/tools/#troubleshoot-nav">故障排查导航</a>。</p>
+
+        <div class="faq-toolbar">
+          <input id="faq-search" type="search" placeholder="输入问题关键词（如：倍率、Shadowrocket、TUN）..." />
+          <div class="faq-pills">
+            {faqGroups.map((g) => (
+              <a href={`#${g.id}`} class="faq-pill">{g.group.split('、')[1]}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-groups">
+        {faqGroups.map((g, gi) => (
+          <section id={g.id}>
+            <h2 class="faq-group-title">{g.group}</h2>
+            <div class="faq-stack">
+              {g.items.map((item, ii) => (
+                <details class="faq-card" open={gi === 0 && ii === 0} data-text={`${item.q} ${item.a}`.toLowerCase()}>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-toggle" aria-hidden="true"></span>
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const faqInput = document.getElementById('faq-search') as HTMLInputElement | null;
+  const faqCards = document.querySelectorAll('.faq-card');
+
+  faqInput?.addEventListener('input', () => {
+    const q = faqInput.value.trim().toLowerCase();
+    faqCards.forEach((el) => {
+      const node = el as HTMLDetailsElement;
+      const text = node.dataset.text || '';
+      const match = !q || text.includes(q);
+      node.style.display = match ? 'block' : 'none';
+      if (q && match) node.open = true;
+    });
+    document.querySelectorAll('.faq-groups > section').forEach((sec) => {
+      const visible = sec.querySelectorAll('.faq-card[style*="block"], .faq-card:not([style*="none"])').length;
+      (sec as HTMLElement).style.display = visible > 0 ? 'block' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .faq-shell {
+    max-width: 960px;
+  }
+
+  .faq-lead {
+    color: var(--ink-graphite);
+    margin: 0.45rem 0 1.25rem;
+  }
+
+  .faq-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .faq-toolbar input {
+    flex: 1 1 260px;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    font-size: 0.92rem;
+  }
+
+  .faq-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .faq-pill {
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    background: var(--bg-mist);
+    border: 1px solid var(--border-strong);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .faq-pill:hover {
+    border-color: var(--accent-cobalt);
+    color: var(--accent-cobalt);
+  }
+
+  .faq-groups {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .faq-group-title {
+    font-size: 1.28rem;
+    margin-bottom: 0.9rem;
+    scroll-margin-top: 88px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .faq-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+  }
+
+  .faq-card summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink-primary);
+    list-style: none;
+  }
+
+  .faq-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-toggle::before {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--accent-cobalt);
+  }
+
+  .faq-card[open] .faq-toggle::before {
+    content: '−';
+  }
+
+  .faq-card p {
+    margin: 0.7rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+</style>

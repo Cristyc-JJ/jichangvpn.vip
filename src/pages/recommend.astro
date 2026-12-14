@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import airports from '../../data/airports.json';
+
+const featured = airports.find((a) => a.featured) ?? airports[0];
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐', url: '/recommend/' }
+];
+---
+
+<BaseLayout
+  title="2026-2027机场推荐专题：稳定机场、高性价比机场与选购方法 | 机场VPN"
+  description="机场VPN整理2026-2027机场推荐选型框架，覆盖唯一重点主推边缘节点、月付/年付策略、IPLC/IEPL专线识别与场景化选购对照。"
+  canonicalPath="/recommend/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">RECOMMENDATION HUB · 2026-2027</span>
+      <h1 class="section-title">2026-2027 机场推荐与品牌选择方法</h1>
+      <p class="section-lead">
+        不同于盲目堆砌“第一名、第二名”的传统榜单，本站坚持「主推明确披露 + 其余品牌客观建档 + 场景化选型指南」原则。
+      </p>
+
+      <div class="rec-banner">
+        <div>
+          <span class="archive-tag archive-tag--coral">全站唯一重点主推</span>
+          <h2 style="margin:0.5rem 0 0.4rem;">{featured.name}（{featured.englishName}）</h2>
+          <p style="margin:0;max-width:60ch;">{featured.summary}</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={featured.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--accent">前往注册入口 ↗</a>
+          <a href={`/brands/${featured.slug}/`} class="btn btn--outline">查看档案评测</a>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2.25rem;margin-bottom:1rem;">快速场景决策对照表</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>用户需求场景</th>
+              <th>优先关注指标</th>
+              <th>建议计费周期</th>
+              <th>推荐延伸阅读</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>新手首次购买试错</strong></td>
+              <td>支持月付、1x 基础倍率、标准 Clash/Shadowrocket 订阅</td>
+              <td>月付（1 个月）</td>
+              <td><a href="/articles/pre-purchase-checklist/">购买前 6 项核对清单</a></td>
+            </tr>
+            <tr>
+              <td><strong>多设备日常稳定办公</strong></td>
+              <td>多线 BGP 中转、多端同时在线、TUN 模式兼容性</td>
+              <td>月付验证后季付</td>
+              <td><a href="/articles/multi-device-setup/">多设备协同配置指南</a></td>
+            </tr>
+            <tr>
+              <td><strong>晚高峰低抖动协作</strong></td>
+              <td>IPLC / IEPL 专线、入口冗余、低丢包率</td>
+              <td>月付测试晚高峰</td>
+              <td><a href="/articles/iplc-iepl-airport-guide/">专线机场怎么选择</a></td>
+            </tr>
+            <tr>
+              <td><strong>低频备用线路</strong></td>
+              <td>按量不限时流量包、长期不活跃保留策略</td>
+              <td>不限时流量包</td>
+              <td><a href="/tools/#cost-calculator">每GB真实成本计算器</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rec-grid">
+        <a href="/articles/2026-2027-airport-guide/" class="rec-card">
+          <span class="archive-tag archive-tag--cobalt">支柱指南</span>
+          <h3>2026-2027 机场推荐完整指南</h3>
+          <p>系统梳理线路、协议、倍率与晚高峰稳定性评估方法。</p>
+        </a>
+        <a href="/articles/airport-ranking-methodology/" class="rec-card">
+          <span class="archive-tag">排行榜方法</span>
+          <h3>机场排行榜与品牌选择方法</h3>
+          <p>教你辨别商业推广榜与真实筛选维度，建立个人评分表。</p>
+        </a>
+        <a href="/articles/monthly-vs-annual-airports/" class="rec-card">
+          <span class="archive-tag archive-tag--mint">周期决策</span>
+          <h3>月付和年付机场怎么选择</h3>
+          <p>对比资金风险、灵活性与单月均摊成本。</p>
+        </a>
+        <a href="/articles/iplc-iepl-airport-guide/" class="rec-card">
+          <span class="archive-tag">专线指南</span>
+          <h3>IPLC 与 IEPL 机场怎么选择</h3>
+          <p>分析专线架构适用场景，避免为不需要的溢价买单。</p>
+        </a>
+        <a href="/articles/cheap-vs-value-airports/" class="rec-card">
+          <span class="archive-tag">预算对比</span>
+          <h3>便宜机场与高性价比机场区别</h3>
+          <p>用每GB真实成本识别“低价高倍率”的隐形消耗。</p>
+        </a>
+        <a href="/articles/pre-purchase-checklist/" class="rec-card">
+          <span class="archive-tag archive-tag--coral">新手必看</span>
+          <h3>机场购买前应该核对什么</h3>
+          <p>下单前必须确认的 6 项核心条款与退换规则。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rec-banner {
+    margin-top: 1.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent-coral);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+  .rec-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .rec-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .rec-card:hover {
+    border-color: var(--accent-cobalt);
+    transform: translateY(-2px);
+  }
+  .rec-card h3 {
+    font-size: 1.12rem;
+    margin: 0.25rem 0 0;
+  }
+  .rec-card p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>

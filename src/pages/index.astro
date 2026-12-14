@@ -1,0 +1,1398 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandMonogram from '../components/BrandMonogram.astro';
+import airports from '../../data/airports.json';
+
+const featuredBrand = airports.find((a) => a.featured) ?? airports[0];
+const spotlightPair = airports.slice(0, 2);
+const directoryRows = airports.slice(2);
+
+const airportTopics = [
+  { title: '稳定机场', tag: '稳定性评估', desc: '从多线 BGP 冗余、晚高峰丢包率与入口容灾角度建立筛选标准。', href: '/articles/2026-2027-airport-guide/' },
+  { title: '便宜机场', tag: '预算优先', desc: '区分低价入门月付方案与虚标低价年付套路，识别隐形倍率成本。', href: '/articles/cheap-vs-value-airports/' },
+  { title: '专线机场', tag: 'IPLC / IEPL', desc: '解析点对点跨境专线与公网中转的路由差异及溢价合理性。', href: '/articles/iplc-iepl-airport-guide/' },
+  { title: '大流量机场', tag: '重度同步', desc: '面向多设备办公与高码率视频的流量配额规划与重置规则。', href: '/articles/airport-pricing-comparison/' },
+  { title: '月付机场', tag: '低风险试错', desc: '新用户首购为什么应坚持月付周期，控制试错沉没成本。', href: '/articles/monthly-vs-annual-airports/' },
+  { title: '年付机场', tag: '长期折扣', desc: '完成短周期稳定性验证后如何评估年付折扣与服务持续性。', href: '/articles/monthly-vs-annual-airports/' },
+  { title: '机场套餐对比', tag: '单价核算', desc: '结合 1x / 1.5x / 2x 流量倍率核算真实每 GB 使用成本。', href: '/tools/#cost-calculator' },
+  { title: '机场线路知识', tag: '底层架构', desc: '系统对比直连、BGP 中转、IPLC 与 IEPL 的传输链路特征。', href: '/articles/direct-relay-dedicated/' }
+];
+
+const vpnEntries = [
+  { title: 'VPN 和机场有什么区别', desc: '对比全局 L3 隧道与分流代理协议的架构、隐私与计费差异。', href: '/articles/vpn-vs-airport/' },
+  { title: 'VPN 选购隐私检查清单', desc: '核查无日志声明、管辖权、无盘架构与第三方安全审计。', href: '/articles/vpn-privacy-checklist/' },
+  { title: '免费 VPN 与付费 VPN 区别', desc: '识别免费工具的带宽限制、广告注入与数据变现风险。', href: '/articles/free-vs-paid-vpn/' },
+  { title: '电脑 VPN 与手机 VPN 选型', desc: '针对桌面开发终端与移动端省电续航给出差异化配置建议。', href: '/articles/pc-vs-mobile-vpn/' }
+];
+
+const editorialPicks = [
+  {
+    category: '核心支柱',
+    readTime: '约 18 分钟',
+    title: '2026-2027 机场推荐完整指南：从线路架构、流量倍率到多设备选型',
+    summary: '全站核心长文，系统梳理机场选型维度、协议演进（VLESS / Trojan / Hysteria2）、每 GB 成本核算与 12 家品牌建档说明。',
+    href: '/articles/2026-2027-airport-guide/',
+    lead: true
+  },
+  {
+    category: '客户端教程',
+    readTime: '约 9 分钟',
+    title: 'Clash Verge Rev 完整配置教程（Mihomo 内核与 TUN 模式）',
+    summary: '覆盖安装准备、订阅导入、规则分流与 TUN 虚拟网卡开启，解决终端不走代理问题。',
+    href: '/articles/clash-verge-rev-guide/',
+    lead: false
+  },
+  {
+    category: 'iOS 指南',
+    readTime: '约 8 分钟',
+    title: 'Shadowrocket（小火箭）订阅导入与 iOS 分流配置指南',
+    summary: '详解正版获取、两种订阅导入方式、配置路由选择与后台自动更新设置。',
+    href: '/articles/shadowrocket-guide/',
+    lead: false
+  },
+  {
+    category: '网络技术',
+    readTime: '约 7 分钟',
+    title: 'IPLC 和 IEPL 区别是什么？专线架构与 BGP 中转深度解析',
+    summary: '讲清二层/三层专线与公网多线 BGP 的边界，避免盲目为不需要的专线溢价买单。',
+    href: '/articles/iplc-vs-iepl/',
+    lead: false
+  },
+  {
+    category: '故障排查',
+    readTime: '约 7 分钟',
+    title: '手机能连接电脑不能连接怎么办？Windows / macOS 环境排障',
+    summary: '按概率从高到低排查系统时钟漂移、代理端口残留与安全软件拦截内核问题。',
+    href: '/articles/phone-works-pc-fails/',
+    lead: false
+  }
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '机场VPN 收录12家机场品牌档案',
+  itemListElement: airports.map((a, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: a.name,
+    url: `https://jichangvpn.vip/brands/${a.slug}/`
+  }))
+};
+---
+
+<BaseLayout
+  title="2026-2027机场推荐与VPN指南｜梯子推荐与机场评测 - 机场VPN"
+  description="机场VPN整理2026-2027机场推荐、梯子推荐与VPN选择指南，提供机场品牌档案、套餐价格、网络线路、客户端教程及实用选购知识。"
+  canonicalPath="/"
+  jsonLd={itemListSchema}
+>
+  <!-- 01. V3.0 ASYMMETRIC TERMINAL INDEX HERO -->
+  <section class="v3-hero">
+    <div class="container v3-hero__grid">
+      <div class="v3-hero__copy">
+        <div class="v3-hero__kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>2026—2027年度选购指南 / 机场VPN</span>
+        </div>
+
+        <h1 class="v3-hero__h1">
+          <span class="h1-year">2026-2027</span>
+          <span class="h1-core">机场推荐</span>
+          <span class="h1-tail">与VPN选择指南</span>
+        </h1>
+
+        <p class="v3-hero__sub">
+          从机场品牌、网络线路、套餐价格到客户端配置，帮助你了解机场推荐、梯子选择与VPN服务。
+        </p>
+
+        <div class="v3-hero__ctas">
+          <a href="/recommend/" class="v3-btn-primary">
+            <span>查看机场推荐</span>
+            <span class="v3-btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/brands/bianyuan-jiedian/" class="v3-btn-secondary">
+            <span class="v3-btn-dot" aria-hidden="true"></span>
+            <span>边缘节点重点介绍</span>
+          </a>
+        </div>
+
+        <form action="/search/" method="get" class="v3-hero__search" role="search">
+          <label for="hero-q" class="sr-only">搜索机场品牌、协议或客户端教程</label>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="hero-q"
+            name="q"
+            type="search"
+            placeholder="快速检索：边缘节点、Clash、Shadowrocket、IPLC..."
+          />
+          <button type="submit">检索</button>
+        </form>
+      </div>
+
+      <!-- Right 45%: Original Terminal Index Art Installation -->
+      <div class="v3-hero__stage" id="hero-stage" aria-label="航站索引艺术装置">
+        <div class="stage-backdrop" aria-hidden="true">
+          <div class="stage-mint-block"></div>
+          <div class="stage-grid-lines"></div>
+          <div class="stage-glow"></div>
+        </div>
+
+        <!-- Giant 3D Layered Numeral 01 -->
+        <div class="stage-numeral" id="stage-numeral" aria-hidden="true">
+          <span class="numeral-shadow">01</span>
+          <span class="numeral-front">01</span>
+        </div>
+
+        <!-- Animated SVG Wayfinding Routes -->
+        <svg class="stage-routes" viewBox="0 0 460 380" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="route-cobalt" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#245BFF" stop-opacity="0.15"/>
+              <stop offset="50%" stop-color="#245BFF" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#FF6A35" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <!-- Architectural guide rails -->
+          <path d="M24 310 L140 194 H380" stroke="#C9C9C2" stroke-width="1.2"/>
+          <path d="M56 76 H240 L330 166 H430" stroke="#C9C9C2" stroke-width="1.2"/>
+          <path d="M24 236 H180 L256 312 H410" stroke="#C9C9C2" stroke-width="1.2"/>
+          <!-- Animated flowing cobalt beam -->
+          <path class="route-flow" d="M24 310 L140 194 H380" stroke="url(#route-cobalt)" stroke-width="2.8" stroke-linecap="round"/>
+          <path class="route-flow route-flow--delay" d="M56 76 H240 L330 166 H430" stroke="#245BFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
+          <!-- Signal nodes -->
+          <circle cx="140" cy="194" r="4.5" fill="#245BFF"/>
+          <circle cx="380" cy="194" r="6" fill="#FF6A35" class="pulse-node"/>
+          <circle cx="240" cy="76" r="4" fill="#17191D"/>
+          <circle cx="330" cy="166" r="4" fill="#245BFF"/>
+        </svg>
+
+        <!-- Focal Gate 01 Translucent Plate -->
+        <a href="/brands/bianyuan-jiedian/" class="stage-gate-plate">
+          <div class="gate-plate__head">
+            <span class="gate-code">GATE 01 · 重点推荐</span>
+            <span class="gate-dot" aria-hidden="true"></span>
+          </div>
+          <div class="gate-plate__body">
+            <img src={featuredBrand.logoUrl} alt={`${featuredBrand.name} 官方 Logo`} width="44" height="44" />
+            <div>
+              <strong>{featuredBrand.name}</strong>
+              <span>{featuredBrand.englishName} · 航站主推档案</span>
+            </div>
+          </div>
+          <div class="gate-plate__foot">
+            <span>查看品牌档案与入口</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- Floating Peripheral Brand Index Chips -->
+        <a href="/brands/jilianyun/" class="stage-chip stage-chip--a">
+          <span class="chip-idx">02</span>
+          <span>极连云</span>
+        </a>
+        <a href="/brands/guangnianti/" class="stage-chip stage-chip--b">
+          <span class="chip-idx">03</span>
+          <span>光年梯</span>
+        </a>
+        <a href="/brands/sujie/" class="stage-chip stage-chip--c">
+          <span class="chip-idx">04</span>
+          <span>速界</span>
+        </a>
+        <a href="/brands/kuaili/" class="stage-chip stage-chip--d">
+          <span class="chip-idx">05</span>
+          <span>快狸</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Bottom Editorial Index Strip -->
+    <div class="container">
+      <nav class="v3-hero__strip" aria-label="首屏核心索引">
+        <a href="/brands/" class="strip-cell">
+          <span class="strip-num">01</span>
+          <div>
+            <strong>12家机场品牌档案</strong>
+            <span>完整收录 · 入口核验</span>
+          </div>
+        </a>
+        <a href="/recommend/" class="strip-cell">
+          <span class="strip-num">02</span>
+          <div>
+            <strong>机场品牌资料</strong>
+            <span>边缘节点主推 · 场景选型</span>
+          </div>
+        </a>
+        <a href="/articles/clash-verge-rev-guide/" class="strip-cell">
+          <span class="strip-num">03</span>
+          <div>
+            <strong>客户端使用指南</strong>
+            <span>Clash · Shadowrocket · Stash</span>
+          </div>
+        </a>
+        <a href="/tools/" class="strip-cell">
+          <span class="strip-num">04</span>
+          <div>
+            <strong>机场套餐比较</strong>
+            <span>每GB成本计算 · 线路对照</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 02. FEATURED BRAND EDITORIAL SPREAD: 边缘节点 -->
+  <section class="section section--mist" id="featured-brand">
+    <div class="container">
+      <div class="edgenova-spread">
+        <div class="edgenova-spread__main">
+          <div class="edgenova-spread__eyebrow">
+            <span class="archive-tag archive-tag--coral">全站唯一重点主推</span>
+            <span class="archive-tag archive-tag--mint">注册入口可访问</span>
+          </div>
+          <div class="edgenova-spread__title-row">
+            <BrandMonogram monogram={featuredBrand.monogram} accentColor={featuredBrand.accentColor} logoUrl={featuredBrand.logoUrl} name={featuredBrand.name} size="lg" />
+            <div>
+              <h2>{featuredBrand.name}（{featuredBrand.englishName}）</h2>
+              <p class="edgenova-spread__sub">最近核验：2026-12-14 · 官方注册入口与推广参数已保留</p>
+            </div>
+          </div>
+          <p class="edgenova-spread__desc">
+            边缘节点是机场VPN全站唯一编辑重点主推品牌。其独立线路检测入口可正常访问，支持通过主流通用客户端（Clash Verge Rev、Shadowrocket、Stash、sing-box）接入管理；注册后可在面板内核对当期套餐价格、流量倍率与可用节点地区。
+          </p>
+          <div class="edgenova-spread__ctas">
+            <a
+              href={featuredBrand.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              class="btn btn--accent"
+            >
+              前往边缘节点注册 ↗
+            </a>
+            <a href={`/brands/${featuredBrand.slug}/`} class="btn btn--outline">
+              阅读完整品牌档案
+            </a>
+          </div>
+          <p class="edgenova-spread__disclosure">
+            商业披露：上述入口含专属合作参数（<code>WWiIvxL9</code>），本站坚持不虚构未经登录实测的内部价格与测速。
+          </p>
+        </div>
+
+        <div class="edgenova-spread__dossier">
+          <h3>已核验档案摘要</h3>
+          <dl class="dossier-list">
+            <div>
+              <dt>入口可用状态</dt>
+              <dd>注册入口可访问（edgenovaaff.cc）</dd>
+            </div>
+            <div>
+              <dt>兼容客户端</dt>
+              <dd>Clash Verge Rev / Shadowrocket / Stash / sing-box</dd>
+            </div>
+            <div>
+              <dt>优惠参数</dt>
+              <dd>已嵌入邀请码 WWiIvxL9</dd>
+            </div>
+            <div>
+              <dt>套餐与线路说明</dt>
+              <dd>套餐与节点细节需注册登录面板后核对</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 12 ARCHIVED BRANDS (INCLUDES EDGENOVA #01 + 11 BRANDS) -->
+  <section class="section" id="brand-archive">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ARCHIVE 01–12 · 机场品牌档案与收录顺序</span>
+          <h2 class="section-title">12 家收录机场品牌档案与入口</h2>
+          <p class="section-lead">以「边缘节点」为唯一重点主推（#01），其余 11 家按原始收录顺序建档，<strong>不代表客观性能排名</strong>；仅展示已核验入口状态与档案直达链接。</p>
+        </div>
+        <a href="/brands/" class="btn btn--outline">进入可筛选品牌库 →</a>
+      </div>
+
+      <!-- Dual-column featured archive pair (#01 边缘节点 & #02 极连云) -->
+      <div class="archive-pair">
+        {spotlightPair.map((b) => (
+          <article class="pair-card">
+            <div class="pair-card__head">
+              <BrandMonogram monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} name={b.name} />
+              <div>
+                <span class="archive-tag">{b.archiveCode}</span>
+                <h3><a href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）</a></h3>
+              </div>
+              <span class:list={['archive-tag', b.featured ? 'archive-tag--coral' : 'archive-tag--mint']} style="margin-left:auto;">
+                {b.featured ? '唯一重点主推' : b.entryStatusLabel}
+              </span>
+            </div>
+            <p class="pair-card__desc">{b.summary}</p>
+            <div class="pair-card__foot">
+              <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">品牌档案</a>
+              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">官方入口 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Compact Horizontal Directory (#04 - #12) -->
+      <div class="data-table-wrap" style="margin-top: 1.5rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>档案号</th>
+              <th>机场品牌</th>
+              <th>入口状态</th>
+              <th>常见适配客户端</th>
+              <th>档案与入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {directoryRows.map((b) => (
+              <tr>
+                <td><code>{b.archiveCode}</code></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:0.6rem;">
+                    <BrandMonogram monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} name={b.name} size="sm" />
+                    <div>
+                      <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                      <span style="color:var(--ink-muted);font-size:0.82rem;margin-left:0.35rem;">{b.englishName}</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="archive-tag archive-tag--mint">{b.entryStatusLabel}</span></td>
+                <td>{b.clients.slice(0, 3).join(' · ')}</td>
+                <td>
+                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">详情</a>
+                    <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">注册 ↗</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. AIRPORT TOPICS (8 SYMMETRIC BENTO ITEMS) -->
+  <section class="section section--mist" id="airport-topics">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOPIC MATRIX · 机场选购专题</span>
+          <h2 class="section-title">按需求场景切入机场选购</h2>
+        </div>
+        <a href="/recommend/" class="btn btn--outline">机场推荐总览 →</a>
+      </div>
+
+      <div class="topic-bento">
+        {airportTopics.map((t) => (
+          <a href={t.href} class="bento-item">
+            <span class="archive-tag archive-tag--cobalt">{t.tag}</span>
+            <h3>{t.title}</h3>
+            <p>{t.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. VPN & LADDER KNOWLEDGE -->
+  <section class="section" id="vpn-section">
+    <div class="container vpn-split">
+      <div>
+        <span class="section-kicker">VPN & PROXY · VPN与梯子知识</span>
+        <h2 class="section-title">理清商业 VPN 与代理机场的边界</h2>
+        <p class="section-lead">
+          不要用同一种思路选购传统全局 VPN 与分流代理机场。从协议层、隐私政策到桌面/手机客户端协同，建立清晰的决策标准。
+        </p>
+        <div style="margin-top:1.25rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <a href="/vpn/" class="btn btn--primary">进入 VPN 与梯子专题</a>
+          <a href="/knowledge/" class="btn btn--outline">浏览网络知识图谱</a>
+        </div>
+      </div>
+
+      <div class="vpn-rows">
+        {vpnEntries.map((item, i) => (
+          <a href={item.href} class="vpn-strip">
+            <span class="vpn-strip__idx">0{i + 1}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+            <span class="vpn-strip__go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. EDITORIAL MAGAZINE ARTICLES -->
+  <section class="section section--mist" id="editorial-articles">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">EDITORIAL · 深度长文与实操手册</span>
+          <h2 class="section-title">编辑部精选专题</h2>
+        </div>
+        <a href="/articles/" class="btn btn--outline">全部 36 篇文章 →</a>
+      </div>
+
+      <div class="ed-grid">
+        {editorialPicks.filter((a) => a.lead).map((lead) => (
+          <article class="ed-lead">
+            <div class="ed-meta">
+              <span class="archive-tag archive-tag--cobalt">{lead.category}</span>
+              <span>{lead.readTime}</span>
+            </div>
+            <h3><a href={lead.href}>{lead.title}</a></h3>
+            <p>{lead.summary}</p>
+            <a href={lead.href} class="btn btn--primary btn--sm" style="align-self:flex-start;">阅读核心指南 →</a>
+          </article>
+        ))}
+
+        <div class="ed-side">
+          {editorialPicks.filter((a) => !a.lead).map((art) => (
+            <article class="ed-row">
+              <div class="ed-meta">
+                <span class="archive-tag">{art.category}</span>
+                <span>{art.readTime}</span>
+              </div>
+              <h3><a href={art.href}>{art.title}</a></h3>
+              <p>{art.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. INTERACTIVE TOOLS PREVIEW -->
+  <section class="section" id="interactive-tools">
+    <div class="container tools-split">
+      <div>
+        <span class="section-kicker">UTILITY LAB · 实用数据工具</span>
+        <h2 class="section-title">快速核算真实每 GB 成本</h2>
+        <p class="section-lead">
+          输入任意套餐价格、标称流量与节点倍率，实时换算真实单价。完整工具中心还包含五周期套餐对比、线路对比与客户端向导。
+        </p>
+        <div style="margin-top:1.25rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <a href="/tools/" class="btn btn--primary">打开完整工具中心</a>
+          <a href="/tools/#client-wizard" class="btn btn--outline">客户端选择向导</a>
+        </div>
+      </div>
+
+      <div class="mini-calc">
+        <div class="mini-calc__inputs">
+          <label>
+            <span>套餐价格 (¥)</span>
+            <input id="home-price" type="number" min="1" value="30" />
+          </label>
+          <label>
+            <span>标称流量 (GB)</span>
+            <input id="home-gb" type="number" min="1" value="200" />
+          </label>
+          <label>
+            <span>节点倍率 (x)</span>
+            <input id="home-mult" type="number" min="0.1" step="0.1" value="1.5" />
+          </label>
+        </div>
+        <div class="mini-calc__out">
+          <div>
+            <span>等效可用流量</span>
+            <strong id="home-eff">133.3 GB</strong>
+          </div>
+          <div class="is-accent">
+            <span>真实每 GB 成本</span>
+            <strong id="home-pergb">¥0.225 / GB</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const hp = document.getElementById('home-price') as HTMLInputElement | null;
+  const hg = document.getElementById('home-gb') as HTMLInputElement | null;
+  const hm = document.getElementById('home-mult') as HTMLInputElement | null;
+  const he = document.getElementById('home-eff');
+  const hpg = document.getElementById('home-pergb');
+
+  function calcHome() {
+    const p = Math.max(0, Number(hp?.value || 0));
+    const g = Math.max(1, Number(hg?.value || 1));
+    const m = Math.max(0.1, Number(hm?.value || 1));
+    const eff = g / m;
+    const per = p / eff;
+    if (he) he.textContent = `${eff.toFixed(1)} GB`;
+    if (hpg) hpg.textContent = `¥${per.toFixed(3)} / GB`;
+  }
+
+  [hp, hg, hm].forEach((el) => el?.addEventListener('input', calcHome));
+  calcHome();
+
+  // Subtle parallax for Terminal Index giant numeral 01 (respects prefers-reduced-motion)
+  const stage = document.getElementById('hero-stage');
+  const numeral = document.getElementById('stage-numeral');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (stage && numeral && !reducedMotion) {
+    stage.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      numeral.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    });
+    stage.addEventListener('mouseleave', () => {
+      numeral.style.transform = 'translate3d(0, 0, 0)';
+    });
+  }
+</script>
+
+<style>
+  /* V3.0 Asymmetric Terminal Index Hero */
+  .v3-hero {
+    padding-block: clamp(1.75rem, 4vw, 3.25rem) clamp(1.5rem, 3vw, 2.5rem);
+    overflow-x: clip;
+  }
+
+  .v3-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .v3-hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-graphite);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.1rem;
+  }
+
+  .kicker-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent-coral);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .v3-hero__h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.03em;
+  }
+
+  .h1-year {
+    font-family: var(--font-mono);
+    font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+    font-weight: 800;
+    color: var(--ink-primary);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+  }
+
+  .h1-core {
+    font-size: clamp(3rem, 6.2vw, 4.85rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--accent-cobalt);
+    position: relative;
+    padding-bottom: 0.12em;
+  }
+
+  .h1-core::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0.04em;
+    width: 100%;
+    height: 6px;
+    background: var(--accent-mint);
+    z-index: -1;
+  }
+
+  .h1-tail {
+    font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--ink-primary);
+    margin-top: 0.15rem;
+  }
+
+  .v3-hero__sub {
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.72;
+    color: var(--ink-graphite);
+    max-width: 50ch;
+    margin-bottom: 1.65rem;
+  }
+
+  .v3-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .v3-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.92rem 1.55rem;
+    background: var(--accent-cobalt);
+    color: #FFFFFF;
+    font-size: 0.98rem;
+    font-weight: 800;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 24px -8px rgba(36, 91, 255, 0.45);
+  }
+
+  .v3-btn-primary:hover {
+    background: var(--accent-cobalt-hover);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .v3-btn-primary:hover .v3-btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .v3-btn-arrow {
+    transition: transform 0.18s ease;
+  }
+
+  .v3-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.35rem;
+    background: transparent;
+    color: var(--ink-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--ink-primary);
+  }
+
+  .v3-btn-secondary:hover {
+    background: var(--ink-primary);
+    color: var(--bg-canvas);
+  }
+
+  .v3-btn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent-coral);
+  }
+
+  .v3-hero__search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 440px;
+    padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink-muted);
+  }
+
+  .v3-hero__search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.88rem;
+    color: var(--ink-primary);
+    outline: none;
+  }
+
+  .v3-hero__search button {
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--ink-primary);
+    color: var(--bg-canvas);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Right Stage: Terminal Index Art Installation */
+  .v3-hero__stage {
+    position: relative;
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    padding: 1rem 0;
+    animation: stageEnter 0.6s ease-out both;
+  }
+
+  @keyframes stageEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stage-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .stage-mint-block {
+    position: absolute;
+    top: 10%;
+    right: 6%;
+    width: 48%;
+    height: 56%;
+    background: var(--accent-mint);
+    opacity: 0.38;
+    border-radius: var(--radius-md);
+  }
+
+  .stage-grid-lines {
+    position: absolute;
+    inset: 6% 4%;
+    background-image:
+      linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+
+  .stage-glow {
+    position: absolute;
+    bottom: 12%;
+    left: 10%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(36, 91, 255, 0.16) 0%, transparent 70%);
+  }
+
+  .stage-numeral {
+    position: absolute;
+    top: -4px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: clamp(6.2rem, 12vw, 10.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    user-select: none;
+    pointer-events: none;
+    transition: transform 0.2s ease-out;
+  }
+
+  .numeral-shadow {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(36, 91, 255, 0.35);
+  }
+
+  .numeral-front {
+    position: relative;
+    color: var(--ink-primary);
+    opacity: 0.13;
+  }
+
+  .stage-routes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .route-flow {
+    stroke-dasharray: 12 10;
+    animation: routeDash 8s linear infinite;
+  }
+
+  .route-flow--delay {
+    animation-duration: 11s;
+    animation-direction: reverse;
+  }
+
+  @keyframes routeDash {
+    to { stroke-dashoffset: -220; }
+  }
+
+  .pulse-node {
+    animation: nodePulse 2.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes nodePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Focal Gate 01 Translucent Plate */
+  .stage-gate-plate {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 305px);
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid var(--ink-primary);
+    box-shadow: 0 20px 40px -14px rgba(23, 25, 29, 0.16);
+    color: var(--ink-primary);
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .stage-gate-plate:hover {
+    border-color: var(--accent-cobalt);
+    transform: translateY(-3px);
+  }
+
+  .gate-plate__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gate-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent-cobalt);
+  }
+
+  .gate-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--accent-coral);
+  }
+
+  .gate-plate__body {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .gate-plate__body img {
+    border-radius: 10px;
+    border: 1px solid var(--border-hairline);
+    background: #FFFFFF;
+    padding: 3px;
+  }
+
+  .gate-plate__body strong {
+    display: block;
+    font-size: 1.22rem;
+    font-weight: 900;
+  }
+
+  .gate-plate__body span {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .gate-plate__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* Floating Brand Index Chips */
+  .stage-chip {
+    position: absolute;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-strong);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .stage-chip:hover {
+    border-color: var(--accent-cobalt);
+    color: var(--accent-cobalt);
+    transform: translateY(-2px);
+  }
+
+  .chip-idx {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent-cobalt);
+  }
+
+  .stage-chip--a { top: 14%; right: 4%; }
+  .stage-chip--b { bottom: 10%; left: 4%; }
+  .stage-chip--c { bottom: 12%; right: 6%; }
+  .stage-chip--d { display: none; }
+
+  /* Hero Bottom Editorial Index Strip */
+  .v3-hero__strip {
+    margin-top: 2.25rem;
+    border-top: 1.5px solid var(--ink-primary);
+    border-bottom: 1px solid var(--border-strong);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .strip-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.95rem 0.75rem;
+    border-bottom: 1px solid var(--border-hairline);
+    color: inherit;
+  }
+
+  .strip-cell:hover strong {
+    color: var(--accent-cobalt);
+  }
+
+  .strip-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--accent-coral);
+    margin-top: 0.18rem;
+  }
+
+  .strip-cell strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+
+  .strip-cell span:last-child {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 768px) {
+    .v3-hero__stage {
+      min-height: 390px;
+    }
+    .stage-chip--d {
+      display: inline-flex;
+      top: 52%;
+      left: 2%;
+    }
+    .v3-hero__strip {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .strip-cell {
+      border-bottom: none;
+      border-right: 1px solid var(--border-hairline);
+      padding: 1.05rem 1.1rem;
+    }
+    .strip-cell:last-child {
+      border-right: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .v3-hero__grid {
+      grid-template-columns: 1.22fr 1fr;
+      gap: 2.75rem;
+    }
+    .v3-hero__stage {
+      min-height: 430px;
+    }
+  }
+
+  /* 02 EdgeNova Spread */
+  .edgenova-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .edgenova-spread__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .edgenova-spread__title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .edgenova-spread__title-row h2 {
+    margin: 0 0 0.2rem;
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  }
+
+  .edgenova-spread__sub {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .edgenova-spread__desc {
+    font-size: 1rem;
+    max-width: 62ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .edgenova-spread__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .edgenova-spread__disclosure {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .edgenova-spread__dossier {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .edgenova-spread__dossier h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .dossier-list {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .dossier-list dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .dossier-list dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  /* 03 Brand Archive Pair */
+  .archive-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .pair-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .pair-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .pair-card__head h3 {
+    font-size: 1.15rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .pair-card__head h3 a {
+    color: var(--ink-primary);
+  }
+
+  .pair-card__desc {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .pair-card__foot {
+    margin-top: auto;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  /* 04 Bento */
+  .topic-bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  .bento-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .bento-item:hover {
+    border-color: var(--accent-cobalt);
+    transform: translateY(-2px);
+  }
+
+  .bento-item h3 {
+    font-size: 1.08rem;
+    margin: 0.2rem 0 0;
+  }
+
+  .bento-item p {
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  /* 05 VPN */
+  .vpn-split,
+  .tools-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .vpn-rows {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .vpn-strip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    color: inherit;
+  }
+
+  .vpn-strip:hover {
+    border-color: var(--accent-mint-dark);
+    background: var(--bg-mist);
+  }
+
+  .vpn-strip__idx {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent-mint-dark);
+  }
+
+  .vpn-strip h3 {
+    font-size: 1.02rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .vpn-strip p {
+    font-size: 0.86rem;
+    margin: 0;
+  }
+
+  .vpn-strip__go {
+    margin-left: auto;
+    color: var(--ink-muted);
+    font-weight: 800;
+  }
+
+  /* 06 Editorial Grid */
+  .ed-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .ed-lead {
+    background: var(--bg-surface);
+    border-top: 4px solid var(--accent-cobalt);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    border-left: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .ed-lead h3 {
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    margin: 0;
+  }
+
+  .ed-lead h3 a,
+  .ed-row h3 a {
+    color: var(--ink-primary);
+  }
+
+  .ed-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .ed-side {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .ed-row {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.2rem;
+  }
+
+  .ed-row h3 {
+    font-size: 1.04rem;
+    margin: 0.45rem 0 0.3rem;
+  }
+
+  .ed-row p {
+    font-size: 0.86rem;
+    margin: 0;
+  }
+
+  /* 07 Mini Calc */
+  .mini-calc {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mini-calc__inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .mini-calc__inputs label span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .mini-calc__inputs input {
+    width: 100%;
+    padding: 0.58rem 0.75rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+
+  .mini-calc__out {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .mini-calc__out > div {
+    background: var(--bg-mist);
+    padding: 0.85rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .mini-calc__out > div.is-accent {
+    background: var(--accent-cobalt-soft);
+  }
+
+  .mini-calc__out span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .mini-calc__out strong {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--ink-primary);
+  }
+
+  @media (min-width: 768px) {
+    .archive-pair,
+    .topic-bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .edgenova-spread {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .v2-hero__grid {
+      grid-template-columns: 1.12fr 0.88fr;
+    }
+    .topic-bento {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .vpn-split,
+    .tools-split {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .ed-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+  }
+</style>

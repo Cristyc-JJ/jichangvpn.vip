@@ -1,0 +1,37 @@
+﻿slug,url,title,category,primary_keyword,cjk_chars,target_min,status,h2_count,h3_count,faq_count,internal_links
+2026-2027-airport-guide,/articles/2026-2027-airport-guide/,2026-2027 机场推荐完整指南：从线路架构、流量倍率到多设备选型,机场选购,2026-2027机场推荐,8055,8000,达标,12,14,6,25
+airport-pricing-comparison,/articles/airport-pricing-comparison/,机场套餐价格如何比较：月付、季付、年付与不限时流量包核算,机场选购,机场套餐价格,3213,3000,达标,6,11,4,2
+airport-ranking-methodology,/articles/airport-ranking-methodology/,机场排行榜与品牌选择方法：如何看懂商业榜单与真实评估维度,机场选购,机场排行榜,3438,3000,达标,6,8,4,3
+android-subscription-guide,/articles/android-subscription-guide/,Android 订阅管理教程：v2rayNG、FlClash 与 Hiddify 配置指南,客户端教程,手机梯子推荐,4225,4000,达标,7,24,5,1
+bgp-routing-explained,/articles/bgp-routing-explained/,BGP 线路原理是什么？为什么多线 BGP 中转能改善跨网访问,网络技术与排障,BGP,3290,3000,达标,6,8,5,2
+cheap-vs-value-airports,/articles/cheap-vs-value-airports/,便宜机场与高性价比机场有什么区别？识别低价背后的真实成本,机场选购,高性价比机场,3272,3000,达标,8,7,3,2
+clash-verge-rev-guide,/articles/clash-verge-rev-guide/,Clash Verge Rev 完整配置教程（Mihomo 内核与 TUN 模式深度实践）,客户端教程,Clash Verge Rev,4542,4000,达标,7,20,5,1
+direct-relay-dedicated,/articles/direct-relay-dedicated/,直连、中转、专线区别：三类机场传输路径全景对比,网络技术与排障,直连中转专线区别,3330,3000,达标,6,8,5,2
+dns-troubleshooting,/articles/dns-troubleshooting/,DNS 异常排查指南：已连接节点但网页打不开、Fake-IP 与 DoH 冲突,网络技术与排障,DNS异常排查,3394,3000,达标,7,16,4,1
+free-vs-paid-vpn,/articles/free-vs-paid-vpn/,免费VPN和付费VPN的区别：带宽成本、安全边界与隐藏代价,VPN与工具,付费VPN推荐,3347,3000,达标,6,12,5,2
+iphone-proxy-setup,/articles/iphone-proxy-setup/,iPhone 网络工具配置指南：iOS 客户端选择与省电分流建议,客户端教程,iPhone梯子推荐,4265,4000,达标,7,16,7,1
+iplc-iepl-airport-guide,/articles/iplc-iepl-airport-guide/,IPLC 与 IEPL 机场怎么选择？专线架构适用场景与溢价判断,机场选购,IPLC机场推荐,3419,3000,达标,7,10,4,2
+iplc-vs-iepl,/articles/iplc-vs-iepl/,IPLC 和 IEPL 区别是什么？专线架构、传输层级与延迟特征解析,网络技术与排障,IPLC与IEPL区别,3521,3000,达标,6,8,5,2
+latency-and-packet-loss,/articles/latency-and-packet-loss/,节点延迟与丢包分析：为什么延迟低但网页打开依然很慢,网络技术与排障,节点延迟,3418,3000,达标,7,15,3,2
+macos-proxy-setup,/articles/macos-proxy-setup/,macOS 网络代理配置指南（Apple Silicon 与终端环境适配）,客户端教程,Mac梯子推荐,4280,4000,达标,7,25,6,1
+mihomo-rules-guide,/articles/mihomo-rules-guide/,Mihomo（Clash.Meta）规则配置指南：GeoSite、GeoIP 与高阶分流策略,客户端教程,Mihomo,4219,4000,达标,7,18,5,0
+monthly-vs-annual-airports,/articles/monthly-vs-annual-airports/,月付和年付机场怎么选择？资金风险与试错周期决策指南,机场选购,月付机场推荐,3290,3000,达标,7,8,4,2
+multi-device-setup,/articles/multi-device-setup/,多设备网络工具配置指南：Windows、macOS、iPhone 与 Android 协同,VPN与工具,多设备网络工具,3312,3000,达标,6,12,5,2
+node-timeout-guide,/articles/node-timeout-guide/,节点超时怎么办？全节点延迟 -1 或 Timeout 的系统化排查步骤,网络技术与排障,节点超时怎么办,3410,3000,达标,7,18,4,2
+pc-vs-mobile-vpn,/articles/pc-vs-mobile-vpn/,电脑VPN和手机VPN如何选择？桌面办公与移动续航的适配策略,VPN与工具,电脑梯子推荐,3284,3000,达标,6,13,5,3
+peak-hour-lag-guide,/articles/peak-hour-lag-guide/,网络晚高峰卡顿怎么排查？区分本地宽带拥塞与节点超载,网络技术与排障,晚高峰卡顿排查,3503,3000,达标,7,15,4,2
+phone-works-pc-fails,/articles/phone-works-pc-fails/,手机能连接电脑不能连接怎么办？Windows/macOS 本地环境排障,网络技术与排障,手机能连接电脑不能连接,3470,3000,达标,7,17,4,1
+pre-purchase-checklist,/articles/pre-purchase-checklist/,机场购买前应该核对什么？6 项必查清单与新手避坑指南,机场选购,机场怎么选,3285,3000,达标,6,11,5,3
+protocol-hysteria2,/articles/protocol-hysteria2/,Hysteria2 协议解析：基于 QUIC/UDP 的高丢包网络加速特性,网络技术与排障,Hysteria2,3250,3000,达标,6,7,4,2
+protocol-shadowsocks,/articles/protocol-shadowsocks/,Shadowsocks 协议解析：AEAD 加密与 2022 规范演进,网络技术与排障,Shadowsocks,3212,3000,达标,6,8,5,2
+protocol-trojan,/articles/protocol-trojan/,Trojan 协议解析：基于标准 TLS 443 端口的伪装传输机制,网络技术与排障,Trojan,3247,3000,达标,6,8,5,2
+protocol-vless,/articles/protocol-vless/,VLESS 协议解析：轻量无冗余加密与 REALITY 传输特性,网络技术与排障,VLESS,3306,3000,达标,6,8,5,2
+shadowrocket-guide,/articles/shadowrocket-guide/,Shadowrocket（小火箭）订阅导入、规则分流与 iOS 完整配置教程,客户端教程,Shadowrocket,4651,4000,达标,7,19,7,1
+stash-guide,/articles/stash-guide/,Stash 使用教程：iOS 与 macOS 跨端 Clash 规则配置与覆写实践,客户端教程,Stash,4330,4000,达标,7,22,6,1
+subscription-update-failed,/articles/subscription-update-failed/,订阅无法更新怎么办？机场订阅拉取失败、超时与解析错误排查,网络技术与排障,订阅无法更新怎么办,3609,3000,达标,7,16,3,1
+traffic-multiplier-explained,/articles/traffic-multiplier-explained/,机场流量倍率是什么？1x、1.5x 与 2x 倍率换算及避坑说明,机场选购,机场流量倍率,3232,3000,达标,7,8,3,2
+tun-vs-system-proxy,/articles/tun-vs-system-proxy/,TUN模式和系统代理有什么区别？原理、优缺点与开启建议,网络技术与排障,TUN模式,3508,3000,达标,7,12,3,2
+vpn-clients-comparison,/articles/vpn-clients-comparison/,VPN 与代理客户端功能对比：Clash Verge Rev、Shadowrocket、Stash 与 sing-box,VPN与工具,VPN客户端,3206,3000,达标,6,15,6,4
+vpn-privacy-checklist,/articles/vpn-privacy-checklist/,VPN选购需要检查哪些隐私政策？无日志、管辖权与审计核查指南,VPN与工具,VPN隐私政策,3460,3000,达标,5,13,5,2
+vpn-vs-airport,/articles/vpn-vs-airport/,VPN和机场有什么区别？协议架构、隐私与分流能力全对比,VPN与工具,VPN和机场区别,3362,3000,达标,5,15,5,2
+windows-11-proxy-setup,/articles/windows-11-proxy-setup/,Windows 11 网络代理设置与客户端冲突排查指南,客户端教程,Windows 11网络代理设置,4330,4000,达标,7,25,5,0

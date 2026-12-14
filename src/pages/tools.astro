@@ -1,0 +1,603 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import airports from '../../data/airports.json';
+import packages from '../../data/packages.json';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '实用工具中心', url: '/tools/' }
+];
+---
+
+<BaseLayout
+  title="机场套餐价格对比、每GB成本计算器与实用工具 | 机场VPN"
+  description="提供机场套餐价格参考对比、每GB真实流量成本计算器（含倍率换算）、线路类型对照、客户端选择向导、12家品牌筛选与网络故障排查导航。"
+  canonicalPath="/tools/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">UTILITY SUITE · 7 项实用数据工具</span>
+      <h1 class="section-title">机场与 VPN 选型数据工具中心</h1>
+      <p class="section-lead">
+        所有工具均围绕真实购买决策与日常使用问题设计：支持自定义套餐单价与倍率换算、线路对比、客户端匹配与故障诊断导航。
+      </p>
+
+      <nav class="tool-anchor-bar" aria-label="工具快速跳转">
+        <a href="#package-compare">1. 套餐价格对比</a>
+        <a href="#cost-calculator">2. 每GB成本计算器</a>
+        <a href="#line-compare">3. 线路类型比较</a>
+        <a href="#client-wizard">4. 客户端选择指南</a>
+        <a href="#brand-filter">5. 品牌档案筛选</a>
+        <a href="#data-changelog">6. 资料更新记录</a>
+        <a href="#troubleshoot-nav">7. 故障排查导航</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Tool 1: Package Price Reference Comparison -->
+  <section class="section section--subtle" id="package-compare">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 01 · 套餐价格对比</span>
+          <h2 class="section-title">五大常见机场套餐周期参考对比</h2>
+          <p class="section-lead">{packages.note}</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐档位</th>
+              <th>计费周期</th>
+              <th>市场参考区间 (CNY)</th>
+              <th>常见流量配额 (GB)</th>
+              <th>常见倍率</th>
+              <th>常见线路类型</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            {packages.referenceTiers.map((tier) => (
+              <tr>
+                <td><strong>{tier.label}</strong></td>
+                <td>{tier.cycle}</td>
+                <td>¥{tier.typicalPriceRangeCny}</td>
+                <td>{tier.typicalTrafficGb}</td>
+                <td>{tier.typicalMultiplier}</td>
+                <td>{tier.lineClass}</td>
+                <td>{tier.suitableFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Per-GB Real Cost Calculator -->
+  <section class="section" id="cost-calculator">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 02 · 每GB成本计算器</span>
+          <h2 class="section-title">机场每 GB 真实流量成本计算器</h2>
+          <p class="section-lead">输入您看到的套餐价格、标称流量与节点倍率（例如 1.5x 或 2x），立即核算扣除倍率后的真实每 GB 成本。</p>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="calc-price">套餐价格（人民币 ¥）</label>
+            <input id="calc-price" type="number" min="1" step="0.5" value="30" />
+          </div>
+          <div class="field">
+            <label for="calc-gb">标称流量（GB）</label>
+            <input id="calc-gb" type="number" min="1" step="10" value="200" />
+          </div>
+          <div class="field">
+            <label for="calc-mult">常用节点倍率（如 1、1.5、2）</label>
+            <input id="calc-mult" type="number" min="0.1" step="0.1" value="1.5" />
+          </div>
+          <div class="field">
+            <label for="calc-months">周期月数（月付=1，年付=12）</label>
+            <input id="calc-months" type="number" min="1" step="1" value="1" />
+          </div>
+        </div>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="calc-stat">
+            <span class="calc-stat__label">折合每月支出</span>
+            <strong id="res-monthly">¥30.00</strong>
+          </div>
+          <div class="calc-stat">
+            <span class="calc-stat__label">实际等效可用流量</span>
+            <strong id="res-effective-gb">133.3 GB</strong>
+          </div>
+          <div class="calc-stat is-highlight">
+            <span class="calc-stat__label">真实每 GB 成本</span>
+            <strong id="res-per-gb">¥0.225 / GB</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 3: Line Type Comparison -->
+  <section class="section section--subtle" id="line-compare">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 03 · 线路类型比较</span>
+          <h2 class="section-title">直连、BGP 中转、IPLC 与 IEPL 专线对比</h2>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>线路类型</th>
+              <th>跨境传输方式</th>
+              <th>晚高峰稳定性特征</th>
+              <th>常见成本定位</th>
+              <th>推荐阅读</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>直连线路</strong></td>
+              <td>本地网络直接连接落地服务器</td>
+              <td>易受运营商国际出口拥塞影响</td>
+              <td>低价入门</td>
+              <td><a href="/articles/direct-relay-dedicated/">直连与中转区别</a></td>
+            </tr>
+            <tr>
+              <td><strong>BGP 多线中转</strong></td>
+              <td>国内多线 BGP 入口转发至海外节点</td>
+              <td>均衡，依赖入口带宽与运营商互联</td>
+              <td>主流性价比</td>
+              <td><a href="/articles/bgp-routing-explained/">BGP 线路原理</a></td>
+            </tr>
+            <tr>
+              <td><strong>IPLC 专线</strong></td>
+              <td>国际私有租用电路，独立内网通道</td>
+              <td>抖动较低，受公网波动影响小</td>
+              <td>中高端专线</td>
+              <td><a href="/articles/iplc-vs-iepl/">IPLC 与 IEPL 区别</a></td>
+            </tr>
+            <tr>
+              <td><strong>IEPL 专线</strong></td>
+              <td>以太网形式点对点专线传输</td>
+              <td>高可用性，延迟与丢包控制较好</td>
+              <td>高端专线</td>
+              <td><a href="/articles/iplc-iepl-airport-guide/">专线机场怎么选</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 4: Client Selection Guide -->
+  <section class="section" id="client-wizard">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 04 · 客户端选择指南</span>
+          <h2 class="section-title">按操作系统匹配推荐客户端</h2>
+        </div>
+      </div>
+
+      <div class="wizard-controls">
+        <button type="button" class="btn btn--primary wizard-btn" data-os="windows">Windows 11 / 10</button>
+        <button type="button" class="btn btn--outline wizard-btn" data-os="macos">macOS (Apple Silicon / Intel)</button>
+        <button type="button" class="btn btn--outline wizard-btn" data-os="ios">iPhone / iPad (iOS)</button>
+        <button type="button" class="btn btn--outline wizard-btn" data-os="android">Android</button>
+      </div>
+
+      <div id="wizard-output" class="wizard-output"></div>
+    </div>
+  </section>
+
+  <!-- Tool 5: Brand Filter -->
+  <section class="section section--subtle" id="brand-filter">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 05 · 机场品牌筛选</span>
+          <h2 class="section-title">12 家收录品牌档案快速筛选</h2>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input id="brand-keyword" type="search" placeholder="输入品牌名（如：边缘节点、极连云）..." />
+        <select id="brand-role">
+          <option value="all">全部收录品牌（12家）</option>
+          <option value="featured">仅看全站主推（边缘节点）</option>
+          <option value="https">HTTPS 加密入口（11家）</option>
+        </select>
+      </div>
+
+      <div class="filter-results" id="brand-filter-list">
+        {airports.map((b) => (
+          <div
+            class="filter-item"
+            data-name={b.name.toLowerCase()}
+            data-featured={b.featured ? 'true' : 'false'}
+            data-https={b.registerUrl.startsWith('https://') ? 'true' : 'false'}
+          >
+            <div>
+              <span class="archive-code">{b.archiveCode}</span>
+              <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>
+              <p class="filter-item__sub">{b.portalTitle} · HTTP {b.httpStatus}</p>
+            </div>
+            <div class="filter-item__actions">
+              <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">档案</a>
+              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">注册 ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 6: Data Update Log -->
+  <section class="section" id="data-changelog">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 06 · 机场资料更新记录</span>
+          <h2 class="section-title">品牌入口与资料核验日志</h2>
+        </div>
+        <a href="/changelog/" class="btn btn--outline">完整更新记录 →</a>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>核验日期</th>
+              <th>范围</th>
+              <th>核验结果</th>
+              <th>状态说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-12-14</td>
+              <td>全部 12 家机场品牌公开注册入口</td>
+              <td>12 / 12 返回 HTTP 200</td>
+              <td>「边缘节点」设为全站唯一重点主推；其余内部未登录参数统一标为待核验/未公开。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 7: Troubleshooting Navigator -->
+  <section class="section section--subtle" id="troubleshoot-nav">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TOOL 07 · 网络故障排查导航</span>
+          <h2 class="section-title">按故障现象定位排查教程</h2>
+        </div>
+      </div>
+
+      <div class="ts-grid">
+        <a href="/articles/subscription-update-failed/" class="ts-card">
+          <h3>订阅无法更新 / 提示超时</h3>
+          <p>排查订阅链接失效、本地代理冲突、TLS 证书与 User-Agent 拦截。</p>
+        </a>
+        <a href="/articles/node-timeout-guide/" class="ts-card">
+          <h3>节点全部超时 / 延迟 -1</h3>
+          <p>核对系统时间同步、TUN 权限、本地防火墙与入口域名解析。</p>
+        </a>
+        <a href="/articles/dns-troubleshooting/" class="ts-card">
+          <h3>已连接但网页打不开 / DNS 异常</h3>
+          <p>排查 Fake-IP 与 Redir-Host 冲突、浏览器 DoH 抢占与本地 DNS 污染。</p>
+        </a>
+        <a href="/articles/peak-hour-lag-guide/" class="ts-card">
+          <h3>晚高峰 20:00–23:00 卡顿</h3>
+          <p>区分本地宽带国际出口拥塞与机场单节点超载的实测诊断步骤。</p>
+        </a>
+        <a href="/articles/phone-works-pc-fails/" class="ts-card">
+          <h3>手机能连接但电脑不能连接</h3>
+          <p>定位 Windows 系统代理残留、杀毒驱动拦截与时间偏差问题。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Cost calculator
+  const priceEl = document.getElementById('calc-price') as HTMLInputElement | null;
+  const gbEl = document.getElementById('calc-gb') as HTMLInputElement | null;
+  const multEl = document.getElementById('calc-mult') as HTMLInputElement | null;
+  const monthsEl = document.getElementById('calc-months') as HTMLInputElement | null;
+  const resMonthly = document.getElementById('res-monthly');
+  const resEffGb = document.getElementById('res-effective-gb');
+  const resPerGb = document.getElementById('res-per-gb');
+
+  function updateCalc() {
+    const price = Math.max(0, Number(priceEl?.value || 0));
+    const gb = Math.max(1, Number(gbEl?.value || 1));
+    const mult = Math.max(0.1, Number(multEl?.value || 1));
+    const months = Math.max(1, Number(monthsEl?.value || 1));
+
+    const monthlyCost = price / months;
+    const effectiveGb = gb / mult;
+    const perGb = price / effectiveGb;
+
+    if (resMonthly) resMonthly.textContent = `¥${monthlyCost.toFixed(2)}`;
+    if (resEffGb) resEffGb.textContent = `${effectiveGb.toFixed(1)} GB`;
+    if (resPerGb) resPerGb.textContent = `¥${perGb.toFixed(3)} / GB`;
+  }
+
+  [priceEl, gbEl, multEl, monthsEl].forEach((el) => el?.addEventListener('input', updateCalc));
+  updateCalc();
+
+  // Client wizard
+  const clientData: Record<string, { primary: string; alt: string; notes: string; link: string }> = {
+    windows: {
+      primary: 'Clash Verge Rev（Mihomo 内核）',
+      alt: 'v2rayN / FlClash / Hiddify',
+      notes: '支持系统代理与 TUN 虚拟网卡模式，规则生态完善，适合绝大多数机场订阅。',
+      link: '/articles/clash-verge-rev-guide/'
+    },
+    macos: {
+      primary: 'Clash Verge Rev / Stash',
+      alt: 'sing-box / Mihomo Party',
+      notes: 'Apple Silicon 原生兼容良好，建议根据需要开启 TUN 模式以接管终端与桌面应用流量。',
+      link: '/articles/macos-proxy-setup/'
+    },
+    ios: {
+      primary: 'Shadowrocket（小火箭） / Stash',
+      alt: 'sing-box 官方客户端',
+      notes: '需使用非大陆区 Apple ID 下载。Shadowrocket 轻巧易用，Stash 兼容 Clash 规则配置。',
+      link: '/articles/shadowrocket-guide/'
+    },
+    android: {
+      primary: 'v2rayNG / FlClash / Hiddify',
+      alt: 'Clash Meta for Android / sing-box',
+      notes: 'Android 端建议安装来自官方 GitHub Releases 的 APK，避免第三方渠道篡改包。',
+      link: '/articles/android-subscription-guide/'
+    }
+  };
+
+  const wizardOut = document.getElementById('wizard-output');
+  const wizardBtns = document.querySelectorAll('.wizard-btn');
+
+  function renderWizard(os: string) {
+    const info = clientData[os] || clientData.windows;
+    if (!wizardOut) return;
+    wizardOut.innerHTML = `
+      <div class="wizard-panel">
+        <p><strong>首选客户端：</strong>${info.primary}</p>
+        <p><strong>备选方案：</strong>${info.alt}</p>
+        <p><strong>选型说明：</strong>${info.notes}</p>
+        <a href="${info.link}" class="btn btn--primary btn--sm">查看详细图文教程 →</a>
+      </div>
+    `;
+  }
+
+  wizardBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      wizardBtns.forEach((b) => {
+        b.classList.remove('btn--primary');
+        b.classList.add('btn--outline');
+      });
+      btn.classList.remove('btn--outline');
+      btn.classList.add('btn--primary');
+      renderWizard((btn as HTMLElement).dataset.os || 'windows');
+    });
+  });
+  renderWizard('windows');
+
+  // Brand filter
+  const kwInput = document.getElementById('brand-keyword') as HTMLInputElement | null;
+  const roleSelect = document.getElementById('brand-role') as HTMLSelectElement | null;
+  const items = document.querySelectorAll('.filter-item');
+
+  function filterBrands() {
+    const q = (kwInput?.value || '').trim().toLowerCase();
+    const role = roleSelect?.value || 'all';
+    items.forEach((el) => {
+      const node = el as HTMLElement;
+      const name = node.dataset.name || '';
+      const isFeat = node.dataset.featured === 'true';
+      const isHttps = node.dataset.https === 'true';
+
+      let ok = !q || name.includes(q);
+      if (role === 'featured' && !isFeat) ok = false;
+      if (role === 'https' && !isHttps) ok = false;
+      node.style.display = ok ? 'flex' : 'none';
+    });
+  }
+
+  kwInput?.addEventListener('input', filterBrands);
+  roleSelect?.addEventListener('change', filterBrands);
+</script>
+
+<style>
+  .tool-anchor-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .tool-anchor-bar a {
+    padding: 0.42rem 0.78rem;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .tool-anchor-bar a:hover {
+    border-color: var(--accent-cobalt);
+    color: var(--accent-cobalt);
+  }
+
+  .calc-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .calc-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--ink-primary);
+  }
+
+  .field input {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .calc-stat {
+    background: var(--bg-subtle);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .calc-stat.is-highlight {
+    background: var(--accent-cobalt-soft);
+    border-color: var(--accent-cobalt);
+  }
+
+  .calc-stat__label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .calc-stat strong {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    color: var(--ink-primary);
+  }
+
+  .wizard-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .wizard-output :global(.wizard-panel) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .filter-bar input,
+  .filter-bar select {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    font-size: 0.92rem;
+  }
+
+  .filter-bar input {
+    flex: 1 1 240px;
+  }
+
+  .filter-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .filter-item__sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .filter-item__actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .ts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .ts-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    color: inherit;
+  }
+
+  .ts-card:hover {
+    border-color: var(--accent-cobalt);
+  }
+
+  .ts-card h3 {
+    font-size: 1.02rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .ts-card p {
+    font-size: 0.86rem;
+    margin: 0;
+  }
+</style>

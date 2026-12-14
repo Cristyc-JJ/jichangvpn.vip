@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '全站检索', url: '/search/' }
+];
+---
+
+<BaseLayout
+  title="全站检索（Pagefind 静态搜索） | 机场VPN"
+  description="通过 Pagefind 静态搜索引擎快速检索机场VPN收录的 12 家机场品牌档案、VPN指南、客户端教程与网络排障文章。"
+  canonicalPath="/search/"
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">PAGEFIND SEARCH · 全站静态检索</span>
+      <h1 class="section-title">检索机场品牌、VPN 指南与技术文档</h1>
+      <p class="section-lead">支持实时离线全文索引，可输入品牌名（如「边缘节点」）、协议名（如「VLESS」「Hysteria2」）或客户端名称（如「Clash Verge Rev」「Shadowrocket」）。</p>
+
+      <div id="pagefind-search" style="margin-top:1.75rem;"></div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#pagefind-search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '搜索机场品牌、协议、客户端或排障关键词...',
+            zero_results: '未找到与 [SEARCH_TERM] 相关的档案或文章',
+            many_results: '找到 [COUNT] 条相关结果',
+            one_result: '找到 1 条相关结果'
+          }
+        });
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      }
+    });
+  </script>
+</BaseLayout>

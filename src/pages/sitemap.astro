@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import airports from '../../data/airports.json';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '网站地图', url: '/sitemap/' }
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图（全站页面索引） | 机场VPN"
+  description="机场VPN（jichangvpn.vip）全站 HTML 网站地图，包含核心栏目、12 家机场品牌档案、深度文章矩阵与规范信息页。"
+  canonicalPath="/sitemap/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">HTML SITEMAP</span>
+      <h1 class="section-title">网站地图（全站页面索引）</h1>
+      <p class="section-lead">XML Sitemap 位于 <a href="/sitemap-index.xml">/sitemap-index.xml</a>（由 Astro 自动生成）。以下为全站人工可浏览索引：</p>
+
+      <div class="sm-grid">
+        <div class="sm-box">
+          <h2>核心栏目</h2>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/recommend/">机场推荐专题</a></li>
+            <li><a href="/vpn/">VPN与梯子专题</a></li>
+            <li><a href="/brands/">12家品牌档案库</a></li>
+            <li><a href="/tools/">实用数据工具中心</a></li>
+            <li><a href="/knowledge/">网络知识中心</a></li>
+            <li><a href="/articles/">全部深度文章</a></li>
+            <li><a href="/faq/">常见问题 FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="sm-box">
+          <h2>12 家机场品牌档案</h2>
+          <ul>
+            {airports.map((a) => (
+              <li><a href={`/brands/${a.slug}/`}>{a.archiveCode} · {a.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sm-box">
+          <h2>规范与 E-E-A-T 页面</h2>
+          <ul>
+            <li><a href="/about/">关于本站</a></li>
+            <li><a href="/editorial-policy/">编辑规范</a></li>
+            <li><a href="/review-methodology/">评测方法</a></li>
+            <li><a href="/data-sources/">数据来源说明</a></li>
+            <li><a href="/disclosure/">推广链接说明</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">服务条款</a></li>
+            <li><a href="/disclaimer/">免责声明</a></li>
+            <li><a href="/corrections/">内容纠错</a></li>
+            <li><a href="/changelog/">更新记录</a></li>
+          </ul>
+        </div>
+
+        <div class="sm-box">
+          <h2>深度文章矩阵（{articles.length} 篇）</h2>
+          <ul>
+            {articles.map((art) => (
+              <li><a href={`/articles/${art.id}/`}>{art.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sm-grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .sm-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+  .sm-box h2 {
+    font-size: 1.12rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .sm-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.42rem;
+    font-size: 0.9rem;
+  }
+</style>

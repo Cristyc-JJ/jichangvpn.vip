@@ -1,0 +1,46 @@
+:root {
+  /* V3.0 Color System: Warm Paper #F5F3ED, Ink #17191D, Cobalt #245BFF, Signal Orange #FF6A35, Mint #A9DCCB, Gray #E5E5E1 */
+  --bg-canvas: #F5F3ED;
+  --bg-mist: #ECEAE3;
+  --bg-subtle: #E5E5E1;
+  --bg-surface: #FFFFFF;
+  --bg-ink: #17191D;
+
+  --ink-primary: #17191D;
+  --ink-graphite: #3A3E47;
+  --ink-muted: #5C6270;
+  --ink-inverse: #F5F3ED;
+
+  --accent-cobalt: #245BFF;
+  --accent-cobalt-hover: #1847D6;
+  --accent-cobalt-soft: rgba(36, 91, 255, 0.08);
+
+  --accent-coral: #FF6A35;
+  --accent-coral-hover: #E85522;
+  --accent-coral-soft: rgba(255, 106, 53, 0.12);
+
+  --accent-mint: #A9DCCB;
+  --accent-mint-dark: #158062;
+  --accent-mint-soft: rgba(169, 220, 203, 0.28);
+
+  --border-hairline: #E5E5E1;
+  --border-strong: #C9C9C2;
+
+  /* Typography */
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 3px rgba(23, 25, 29, 0.05);
+  --shadow-card: 0 6px 20px -6px rgba(23, 25, 29, 0.08);
+  --shadow-float: 0 16px 36px -10px rgba(36, 91, 255, 0.16);
+}

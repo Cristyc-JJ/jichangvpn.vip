@@ -1,0 +1,56 @@
+{
+  "updatedAt": "2026-12-14",
+  "note": "本模型用于「套餐价格对比」与「每GB成本计算器」交互工具的参考档位演示；12家品牌实际售价需以各自面板登录后实时展示为准。",
+  "referenceTiers": [
+    {
+      "tierId": "entry-monthly",
+      "label": "入门月付档（参考模型）",
+      "cycle": "月付",
+      "typicalPriceRangeCny": "15 - 25",
+      "typicalTrafficGb": "100 - 150",
+      "typicalMultiplier": "1.0x",
+      "lineClass": "普通中转 / BGP",
+      "suitableFor": "轻度网页浏览、文档查询、单设备日常使用"
+    },
+    {
+      "tierId": "standard-monthly",
+      "label": "主流稳定月付档（参考模型）",
+      "cycle": "月付",
+      "typicalPriceRangeCny": "25 - 45",
+      "typicalTrafficGb": "200 - 400",
+      "typicalMultiplier": "1.0x - 1.5x",
+      "lineClass": "BGP + 部分专线",
+      "suitableFor": "多设备同步、高清视频、日常远程办公"
+    },
+    {
+      "tierId": "dedicated-monthly",
+      "label": "专线高可用档（参考模型）",
+      "cycle": "月付",
+      "typicalPriceRangeCny": "45 - 90",
+      "typicalTrafficGb": "300 - 600",
+      "typicalMultiplier": "1.0x - 2.0x",
+      "lineClass": "IPLC / IEPL 专线",
+      "suitableFor": "晚高峰稳定性要求高、跨区协作与低抖动需求"
+    },
+    {
+      "tierId": "annual-value",
+      "label": "高性价比年付档（参考模型）",
+      "cycle": "年付",
+      "typicalPriceRangeCny": "100 - 240",
+      "typicalTrafficGb": "每月 100 - 200",
+      "typicalMultiplier": "1.0x",
+      "lineClass": "中转 / 混合专线",
+      "suitableFor": "已验证稳定性的长期用户（不建议纯新手首购）"
+    },
+    {
+      "tierId": "pay-as-you-go",
+      "label": "不限时按量流量包（参考模型）",
+      "cycle": "不限时（用完为止）",
+      "typicalPriceRangeCny": "60 - 180",
+      "typicalTrafficGb": "100 - 500 一次性",
+      "typicalMultiplier": "1.0x - 2.0x",
+      "lineClass": "混合线路",
+      "suitableFor": "月均流量低于 30GB 的备用线路或低频出差场景"
+    }
+  ]
+}

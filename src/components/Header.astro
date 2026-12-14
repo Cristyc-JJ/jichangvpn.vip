@@ -1,0 +1,348 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: '机场推荐', href: '/recommend/' },
+  { label: 'VPN与梯子', href: '/vpn/' },
+  { label: '12家品牌', href: '/brands/' },
+  { label: '实用工具', href: '/tools/' },
+  { label: '知识中心', href: '/knowledge/' },
+  { label: 'FAQ', href: '/faq/' }
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="v3-header">
+  <div class="container v3-header__inner">
+    <a href="/" class="v3-brand" aria-label="机场VPN 首页">
+      <svg class="v3-brand__icon" viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+        <defs>
+          <linearGradient id="hdr-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#245BFF"/>
+            <stop offset="100%" stop-color="#158062"/>
+          </linearGradient>
+        </defs>
+        <path d="M8 38 L21 10" stroke="#17191D" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M18 40 L31 12" stroke="url(#hdr-grad)" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M12 27 H39" stroke="#245BFF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+        <circle cx="21" cy="10" r="3.4" fill="#245BFF"/>
+        <circle cx="31" cy="12" r="3" fill="#A9DCCB" stroke="#17191D" stroke-width="1.3"/>
+        <circle cx="40" cy="27" r="3.8" fill="#FF6A35"/>
+      </svg>
+      <span class="v3-brand__text">
+        <strong>机场<span class="v3-brand__accent">VPN</span></strong>
+        <small>JICHANGVPN.VIP</small>
+      </span>
+    </a>
+
+    <nav class="v3-nav" aria-label="主导航">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['v3-nav__link', { 'is-active': isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="v3-header__actions">
+      <a href="/search/" class="v3-search-link" aria-label="全站检索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <span>检索</span>
+      </a>
+
+      <button
+        type="button"
+        class="v3-menu-btn"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="打开导航菜单"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+        <span>菜单</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="v3-drawer" id="mobile-drawer" hidden>
+    <div class="container v3-drawer__inner">
+      <div class="v3-drawer__head">
+        <span class="archive-tag">TERMINAL NAVIGATION</span>
+        <button type="button" class="v3-drawer__close" id="mobile-menu-close" aria-label="关闭菜单">关闭</button>
+      </div>
+      <nav class="v3-drawer__nav" aria-label="移动端主导航">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={['v3-drawer__link', { 'is-active': isActive(item.href) }]}
+          >
+            <span>{item.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+        <a href="/search/" class="v3-drawer__link">
+          <span>全站检索（Pagefind）</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-drawer');
+
+  function setDrawer(open: boolean) {
+    if (!drawer || !toggleBtn) return;
+    drawer.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setDrawer(!isOpen);
+  });
+
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+</script>
+
+<style>
+  .v3-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(245, 243, 237, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .v3-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 64px;
+  }
+
+  .v3-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-primary);
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .v3-brand__icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .v3-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    min-width: 0;
+  }
+
+  .v3-brand__text strong {
+    font-size: 1.02rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .v3-brand__accent {
+    color: var(--accent-cobalt);
+  }
+
+  .v3-brand__text small {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .v3-nav {
+    display: none;
+    align-items: center;
+    gap: 1.35rem;
+    height: 100%;
+  }
+
+  .v3-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-graphite);
+    white-space: nowrap;
+  }
+
+  .v3-nav__link:hover {
+    color: var(--ink-primary);
+  }
+
+  .v3-nav__link.is-active {
+    color: var(--ink-primary);
+    font-weight: 800;
+  }
+
+  .v3-nav__link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    background: var(--accent-cobalt);
+  }
+
+  .v3-nav__link.is-active::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--accent-coral);
+    margin-right: 0.35rem;
+  }
+
+  .v3-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .v3-search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .v3-search-link:hover {
+    border-color: var(--accent-cobalt);
+    color: var(--accent-cobalt);
+    background: var(--bg-surface);
+  }
+
+  .v3-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.42rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink-primary);
+    background: var(--ink-primary);
+    color: var(--bg-canvas);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .v3-drawer {
+    border-top: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
+    padding-block: 1rem 1.35rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .v3-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .v3-drawer__close {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .v3-drawer__nav {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .v3-drawer__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .v3-drawer__link.is-active {
+    border-color: var(--accent-cobalt);
+    color: var(--accent-cobalt);
+  }
+
+  @media (min-width: 480px) {
+    .v3-brand__icon {
+      width: 38px;
+      height: 38px;
+    }
+    .v3-brand__text strong {
+      font-size: 1.14rem;
+    }
+    .v3-brand__text small {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .v3-header__inner {
+      height: 76px;
+    }
+    .v3-nav {
+      display: flex;
+    }
+    .v3-menu-btn,
+    .v3-drawer {
+      display: none !important;
+    }
+  }
+</style>

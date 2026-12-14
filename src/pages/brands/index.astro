@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import airports from '../../../data/airports.json';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '12家机场品牌档案', url: '/brands/' }
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '12家机场品牌档案大全',
+  itemListElement: airports.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: a.name,
+    url: `https://jichangvpn.vip/brands/${a.slug}/`
+  }))
+};
+---
+
+<BaseLayout
+  title="12家机场品牌档案库与实时筛选 | 机场VPN"
+  description="机场VPN完整收录边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速12家品牌档案与注册入口。"
+  canonicalPath="/brands/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={itemListSchema}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">BRAND ARCHIVE · 01–12</span>
+      <h1 class="section-title">12家机场品牌档案库</h1>
+      <p class="section-lead">
+        「边缘节点」为全站唯一重点主推品牌；其余 11 家按收录顺序建档，<strong>不代表客观性能排名</strong>。
+        下方支持按品牌名称、主推属性与入口协议实时筛选。
+      </p>
+
+      <div class="brand-controls">
+        <label class="sr-only" for="b-search">搜索品牌</label>
+        <input id="b-search" type="search" placeholder="输入品牌名称或英文名（如：边缘节点、EdgeNova）..." />
+        <select id="b-filter" aria-label="筛选条件">
+          <option value="all">全部收录品牌（12家）</option>
+          <option value="featured">仅看重点主推（边缘节点）</option>
+          <option value="https">HTTPS 加密入口（11家）</option>
+        </select>
+      </div>
+
+      <div class="archive-rows" id="archive-rows">
+        {airports.map((b) => (
+          <article
+            class:list={['archive-row', { 'is-featured': b.featured }]}
+            data-name={`${b.name} ${b.englishName}`.toLowerCase()}
+            data-featured={b.featured ? 'true' : 'false'}
+            data-https={b.registerUrl.startsWith('https://') ? 'true' : 'false'}
+          >
+            <div class="archive-row__brand">
+              <BrandMonogram monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} name={b.name} />
+              <div>
+                <div class="archive-row__tags">
+                  <span class="archive-tag">{b.archiveCode}</span>
+                  <span class:list={['archive-tag', b.featured ? 'archive-tag--coral' : 'archive-tag--mint']}>
+                    {b.featured ? '唯一重点主推' : b.entryStatusLabel}
+                  </span>
+                </div>
+                <h2><a href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）</a></h2>
+              </div>
+            </div>
+
+            <p class="archive-row__desc">{b.summary}</p>
+
+            <div class="archive-row__meta">
+              <span><strong>适配客户端：</strong>{b.clients.slice(0, 4).join(' / ')}</span>
+              <span><strong>最近核验：</strong>{b.verifiedAt}</span>
+            </div>
+
+            <div class="archive-row__actions">
+              <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">品牌档案</a>
+              <a
+                href={b.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow sponsored"
+                class:list={['btn btn--sm', b.featured ? 'btn--accent' : 'btn--primary']}
+              >
+                官方入口 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('b-search') as HTMLInputElement | null;
+  const filterSelect = document.getElementById('b-filter') as HTMLSelectElement | null;
+  const rows = document.querySelectorAll('.archive-row');
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const f = filterSelect?.value || 'all';
+    rows.forEach((el) => {
+      const node = el as HTMLElement;
+      const name = node.dataset.name || '';
+      const isFeat = node.dataset.featured === 'true';
+      const isHttps = node.dataset.https === 'true';
+
+      let visible = !q || name.includes(q);
+      if (f === 'featured' && !isFeat) visible = false;
+      if (f === 'https' && !isHttps) visible = false;
+      node.style.display = visible ? 'grid' : 'none';
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilter);
+  filterSelect?.addEventListener('change', applyFilter);
+</script>
+
+<style>
+  .brand-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-controls input,
+  .brand-controls select {
+    padding: 0.68rem 0.9rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    font-size: 0.92rem;
+  }
+
+  .brand-controls input {
+    flex: 1 1 260px;
+  }
+
+  .archive-rows {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .archive-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.35rem;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .archive-row.is-featured {
+    border-left: 4px solid var(--accent-coral);
+  }
+
+  .archive-row__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .archive-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .archive-row__brand h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .archive-row__brand h2 a {
+    color: var(--ink-primary);
+  }
+
+  .archive-row__desc {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .archive-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .archive-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .archive-row {
+      grid-template-columns: 1.1fr 1.5fr 1fr auto;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+﻿url,title,primary_keyword,category
+/articles/2026-2027-airport-guide/,2026-2027 机场推荐完整指南：从线路架构、流量倍率到多设备选型,2026-2027机场推荐,机场选购
+/articles/airport-pricing-comparison/,机场套餐价格如何比较：月付、季付、年付与不限时流量包核算,机场套餐价格,机场选购
+/articles/airport-ranking-methodology/,机场排行榜与品牌选择方法：如何看懂商业榜单与真实评估维度,机场排行榜,机场选购
+/articles/android-subscription-guide/,Android 订阅管理教程：v2rayNG、FlClash 与 Hiddify 配置指南,手机梯子推荐,客户端教程
+/articles/bgp-routing-explained/,BGP 线路原理是什么？为什么多线 BGP 中转能改善跨网访问,BGP,网络技术与排障
+/articles/cheap-vs-value-airports/,便宜机场与高性价比机场有什么区别？识别低价背后的真实成本,高性价比机场,机场选购
+/articles/clash-verge-rev-guide/,Clash Verge Rev 完整配置教程（Mihomo 内核与 TUN 模式深度实践）,Clash Verge Rev,客户端教程
+/articles/direct-relay-dedicated/,直连、中转、专线区别：三类机场传输路径全景对比,直连中转专线区别,网络技术与排障
+/articles/dns-troubleshooting/,DNS 异常排查指南：已连接节点但网页打不开、Fake-IP 与 DoH 冲突,DNS异常排查,网络技术与排障
+/articles/free-vs-paid-vpn/,免费VPN和付费VPN的区别：带宽成本、安全边界与隐藏代价,付费VPN推荐,VPN与工具
+/articles/iphone-proxy-setup/,iPhone 网络工具配置指南：iOS 客户端选择与省电分流建议,iPhone梯子推荐,客户端教程
+/articles/iplc-iepl-airport-guide/,IPLC 与 IEPL 机场怎么选择？专线架构适用场景与溢价判断,IPLC机场推荐,机场选购
+/articles/iplc-vs-iepl/,IPLC 和 IEPL 区别是什么？专线架构、传输层级与延迟特征解析,IPLC与IEPL区别,网络技术与排障
+/articles/latency-and-packet-loss/,节点延迟与丢包分析：为什么延迟低但网页打开依然很慢,节点延迟,网络技术与排障
+/articles/macos-proxy-setup/,macOS 网络代理配置指南（Apple Silicon 与终端环境适配）,Mac梯子推荐,客户端教程
+/articles/mihomo-rules-guide/,Mihomo（Clash.Meta）规则配置指南：GeoSite、GeoIP 与高阶分流策略,Mihomo,客户端教程
+/articles/monthly-vs-annual-airports/,月付和年付机场怎么选择？资金风险与试错周期决策指南,月付机场推荐,机场选购
+/articles/multi-device-setup/,多设备网络工具配置指南：Windows、macOS、iPhone 与 Android 协同,多设备网络工具,VPN与工具
+/articles/node-timeout-guide/,节点超时怎么办？全节点延迟 -1 或 Timeout 的系统化排查步骤,节点超时怎么办,网络技术与排障
+/articles/pc-vs-mobile-vpn/,电脑VPN和手机VPN如何选择？桌面办公与移动续航的适配策略,电脑梯子推荐,VPN与工具
+/articles/peak-hour-lag-guide/,网络晚高峰卡顿怎么排查？区分本地宽带拥塞与节点超载,晚高峰卡顿排查,网络技术与排障
+/articles/phone-works-pc-fails/,手机能连接电脑不能连接怎么办？Windows/macOS 本地环境排障,手机能连接电脑不能连接,网络技术与排障
+/articles/pre-purchase-checklist/,机场购买前应该核对什么？6 项必查清单与新手避坑指南,机场怎么选,机场选购
+/articles/protocol-hysteria2/,Hysteria2 协议解析：基于 QUIC/UDP 的高丢包网络加速特性,Hysteria2,网络技术与排障
+/articles/protocol-shadowsocks/,Shadowsocks 协议解析：AEAD 加密与 2022 规范演进,Shadowsocks,网络技术与排障
+/articles/protocol-trojan/,Trojan 协议解析：基于标准 TLS 443 端口的伪装传输机制,Trojan,网络技术与排障
+/articles/protocol-vless/,VLESS 协议解析：轻量无冗余加密与 REALITY 传输特性,VLESS,网络技术与排障
+/articles/shadowrocket-guide/,Shadowrocket（小火箭）订阅导入、规则分流与 iOS 完整配置教程,Shadowrocket,客户端教程
+/articles/stash-guide/,Stash 使用教程：iOS 与 macOS 跨端 Clash 规则配置与覆写实践,Stash,客户端教程
+/articles/subscription-update-failed/,订阅无法更新怎么办？机场订阅拉取失败、超时与解析错误排查,订阅无法更新怎么办,网络技术与排障
+/articles/traffic-multiplier-explained/,机场流量倍率是什么？1x、1.5x 与 2x 倍率换算及避坑说明,机场流量倍率,机场选购
+/articles/tun-vs-system-proxy/,TUN模式和系统代理有什么区别？原理、优缺点与开启建议,TUN模式,网络技术与排障
+/articles/vpn-clients-comparison/,VPN 与代理客户端功能对比：Clash Verge Rev、Shadowrocket、Stash 与 sing-box,VPN客户端,VPN与工具
+/articles/vpn-privacy-checklist/,VPN选购需要检查哪些隐私政策？无日志、管辖权与审计核查指南,VPN隐私政策,VPN与工具
+/articles/vpn-vs-airport/,VPN和机场有什么区别？协议架构、隐私与分流能力全对比,VPN和机场区别,VPN与工具
+/articles/windows-11-proxy-setup/,Windows 11 网络代理设置与客户端冲突排查指南,Windows 11网络代理设置,客户端教程

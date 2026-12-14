@@ -1,0 +1,151 @@
+---
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-col--brand">
+      <a href="/" class="footer-logo-link" aria-label="机场VPN 首页">
+        <img src="/brand/logo-dark.svg" alt="机场VPN Logo" width="185" height="42" loading="lazy" />
+      </a>
+      <p class="footer-desc">
+        <strong>机场VPN（jichangvpn.vip）</strong>是一座面向中文用户的网络服务档案馆与知识门户，系统整理 2026–2027 机场推荐、VPN 选购、12 家品牌档案与客户端配置教程。
+      </p>
+      <p class="footer-disclosure">
+        <strong>编辑披露：</strong>「边缘节点」为本站唯一重点主推品牌，外部注册链接包含推广标识；其余 11 家按建档顺序展示，不构成性能排名。
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">核心栏目</h2>
+      <ul class="footer-links">
+        <li><a href="/">首页总览</a></li>
+        <li><a href="/recommend/">机场推荐专题</a></li>
+        <li><a href="/vpn/">VPN 与梯子指南</a></li>
+        <li><a href="/brands/">12 家品牌档案</a></li>
+        <li><a href="/tools/">价格与成本工具</a></li>
+        <li><a href="/search/">全站检索</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">精选知识</h2>
+      <ul class="footer-links">
+        <li><a href="/articles/2026-2027-airport-guide/">2026-2027 机场指南</a></li>
+        <li><a href="/articles/vpn-vs-airport/">VPN 与机场区别</a></li>
+        <li><a href="/articles/clash-verge-rev-guide/">Clash Verge Rev 教程</a></li>
+        <li><a href="/articles/shadowrocket-guide/">Shadowrocket 教程</a></li>
+        <li><a href="/articles/iplc-vs-iepl/">IPLC 与 IEPL 专线</a></li>
+        <li><a href="/faq/">常见问题 FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">规范与档案</h2>
+      <ul class="footer-links">
+        <li><a href="/about/">关于本站与编辑规范</a></li>
+        <li><a href="/review-methodology/">评测与核验方法</a></li>
+        <li><a href="/data-sources/">数据来源与分级</a></li>
+        <li><a href="/disclosure/">推广链接说明</a></li>
+        <li><a href="/privacy/">隐私与免责条款</a></li>
+        <li><a href="/changelog/">资料更新记录</a></li>
+        <li><a href="/sitemap/">网站地图与 RSS</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {year} 机场VPN (jichangvpn.vip) · 数字编辑部与网络服务档案馆</span>
+    <span class="footer-bottom__meta">
+      <a href="/corrections/">内容纠错</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 3.5rem;
+    background: var(--bg-ink);
+    color: #E2E8F0;
+    padding-block: 3.25rem 2rem;
+    border-top: 3px solid var(--accent-cobalt);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-logo-link {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-desc {
+    color: #CBD5E1;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    margin-bottom: 0.85rem;
+  }
+
+  .footer-disclosure {
+    font-size: 0.82rem;
+    line-height: 1.58;
+    color: #94A3B8;
+    margin: 0;
+  }
+
+  .footer-heading {
+    color: #FFFFFF;
+    font-size: 0.94rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.52rem;
+  }
+
+  .footer-links a {
+    color: #CBD5E1;
+    font-size: 0.88rem;
+  }
+
+  .footer-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    margin-top: 2.25rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: #94A3B8;
+  }
+
+  .footer-bottom__meta a {
+    color: #94A3B8;
+  }
+
+  .footer-bottom__meta a:hover {
+    color: #FFFFFF;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.45fr 1fr 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'VPN与梯子专题', url: '/vpn/' }
+];
+---
+
+<BaseLayout
+  title="VPN推荐与梯子选购指南：VPN和机场区别、隐私检查与设备适配 | 机场VPN"
+  description="系统解析VPN推荐、梯子推荐、VPN和机场区别、免费与付费VPN差异、VPN隐私政策审计及Windows/macOS/iOS/Android设备选型指南。"
+  canonicalPath="/vpn/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">VPN & LADDER · 专题中心</span>
+      <h1 class="section-title">VPN 推荐与梯子选择专题</h1>
+      <p class="section-lead">
+        无论是寻找高隐私性的传统 VPN，还是更注重规则分流与客户端生态的代理机场，选型的核心在于先厘清自身场景与安全边界。
+      </p>
+
+      <div class="vpn-hub-grid">
+        <a href="/articles/vpn-vs-airport/" class="vh-card">
+          <span class="archive-tag archive-tag--cobalt">核心对比</span>
+          <h2>VPN 和机场有什么区别</h2>
+          <p>对比传输层隧道与分流代理协议、设备接管范围、分流灵活性与计费模式。</p>
+        </a>
+        <a href="/articles/vpn-privacy-checklist/" class="vh-card">
+          <span class="archive-tag archive-tag--teal">隐私审计</span>
+          <h2>VPN 选购需要检查哪些隐私政策</h2>
+          <p>拆解无日志声明、管辖权、第三方审计与客户端遥测数据检查要点。</p>
+        </a>
+        <a href="/articles/free-vs-paid-vpn/" class="vh-card">
+          <span class="archive-tag archive-tag--orange">风险提示</span>
+          <h2>免费 VPN 和付费 VPN 的区别</h2>
+          <p>分析免费工具的带宽限制、商业变现模式与潜在数据风险。</p>
+        </a>
+        <a href="/articles/vpn-clients-comparison/" class="vh-card">
+          <span class="archive-tag">客户端对比</span>
+          <h2>VPN 与代理客户端功能对比</h2>
+          <p>横向比较 Clash Verge Rev、Shadowrocket、Stash、sing-box 与 Hiddify。</p>
+        </a>
+        <a href="/articles/pc-vs-mobile-vpn/" class="vh-card">
+          <span class="archive-tag">设备选型</span>
+          <h2>电脑 VPN 和手机 VPN 如何选择</h2>
+          <p>结合桌面办公、终端代理与移动端省电需求给出配置建议。</p>
+        </a>
+        <a href="/articles/multi-device-setup/" class="vh-card">
+          <span class="archive-tag">多端协同</span>
+          <h2>多设备网络工具配置指南</h2>
+          <p>在 Windows、macOS、iPhone 与 Android 间统一规则与订阅管理。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .vpn-hub-grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.1rem;
+  }
+  .vh-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.3rem;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .vh-card:hover {
+    border-color: var(--accent-teal);
+  }
+  .vh-card h2 {
+    font-size: 1.18rem;
+    margin: 0.25rem 0 0;
+  }
+  .vh-card p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>

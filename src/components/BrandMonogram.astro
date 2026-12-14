@@ -1,0 +1,74 @@
+---
+export interface Props {
+  monogram: string;
+  accentColor?: string;
+  size?: 'sm' | 'md' | 'lg';
+  logoUrl?: string;
+  name?: string;
+}
+
+const { monogram, accentColor = '#1D4ED8', size = 'md', logoUrl, name } = Astro.props;
+const dims = size === 'sm' ? 36 : size === 'lg' ? 56 : 44;
+---
+
+{logoUrl ? (
+  <span
+    class="brand-logo-badge"
+    style={`width: ${dims}px; height: ${dims}px;`}
+  >
+    <img
+      src={logoUrl}
+      alt={name ? `${name} 官方 Logo` : '品牌官方 Logo'}
+      width={dims}
+      height={dims}
+      loading="lazy"
+    />
+  </span>
+) : (
+  <span
+    class="brand-monogram"
+    style={`--mono-accent: ${accentColor}; width: ${dims}px; height: ${dims}px;`}
+    aria-hidden="true"
+  >
+    <span class="brand-monogram__code">{monogram}</span>
+  </span>
+)}
+
+<style>
+  .brand-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 3px;
+  }
+
+  .brand-logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 7px;
+  }
+
+  .brand-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-mist) 100%);
+    border: 1.5px solid var(--mono-accent);
+    flex-shrink: 0;
+  }
+
+  .brand-monogram__code {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+</style>

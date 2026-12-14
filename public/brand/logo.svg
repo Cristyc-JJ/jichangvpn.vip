@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="机场VPN好了 Logo">
+  <defs>
+    <linearGradient id="jv3-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#245BFF"/>
+      <stop offset="100%" stop-color="#158062"/>
+    </linearGradient>
+  </defs>
+  <!-- Architectural Runway Emblem (no cramped box) -->
+  <path d="M10 48 L26 14" stroke="#17191D" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M22 50 L38 16" stroke="url(#jv3-grad)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M14 34 H46" stroke="#245BFF" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <circle cx="26" cy="14" r="4.2" fill="#245BFF"/>
+  <circle cx="38" cy="16" r="3.6" fill="#A9DCCB" stroke="#17191D" stroke-width="1.5"/>
+  <circle cx="48" cy="34" r="4.6" fill="#FF6A35"/>
+  <!-- Clear Brand Wordmark -->
+  <text x="64" y="34" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="900" fill="#17191D" letter-spacing="-0.5">机场<tspan fill="#245BFF">VPN</tspan></text>
+  <text x="65" y="51" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#5C6270" letter-spacing="1.4">JICHANGVPN.VIP · TERMINAL INDEX</text>
+</svg>

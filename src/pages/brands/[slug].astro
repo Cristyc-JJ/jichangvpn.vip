@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import airports from '../../../data/airports.json';
+
+export function getStaticPaths() {
+  return airports.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+const { brand } = Astro.props;
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '12家品牌档案', url: '/brands/' },
+  { name: brand.name, url: `/brands/${brand.slug}/` }
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name}（${brand.englishName}）品牌档案与购买前核验报告`,
+  datePublished: '2026-12-14',
+  dateModified: brand.verifiedAt,
+  author: { '@type': 'Organization', name: '机场VPN编辑部' },
+  publisher: { '@type': 'Organization', name: '机场VPN' }
+};
+---
+
+<BaseLayout
+  title={`${brand.name}怎么样？${brand.name}官方入口、套餐核验与使用指南 | 机场VPN`}
+  description={`${brand.name}（${brand.englishName}）品牌档案：核验注册入口可用性、适配客户端清单、购买前核对重点、适用场景与常见问答。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  ogType="article"
+  publishedTime="2026-12-14"
+  modifiedTime={brand.verifiedAt}
+  breadcrumbs={breadcrumbs}
+  jsonLd={articleSchema}
+>
+  <article class="section" style="border-top: none;">
+    <div class="container brand-layout">
+      <div class="brand-main">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span>
+          <a href="/brands/">12家品牌档案</a><span>/</span>
+          <span>{brand.name}</span>
+        </nav>
+
+        <div class="brand-header">
+          <BrandMonogram monogram={brand.monogram} accentColor={brand.accentColor} logoUrl={brand.logoUrl} name={brand.name} size="lg" />
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.45rem;">
+              <span class="archive-tag archive-tag--cobalt">{brand.archiveCode}</span>
+              <span class:list={['archive-tag', brand.featured ? 'archive-tag--coral' : 'archive-tag--mint']}>
+                {brand.featured ? '全站唯一重点主推' : brand.entryStatusLabel}
+              </span>
+            </div>
+            <h1>{brand.name}（{brand.englishName}）品牌档案与购买核验</h1>
+            <p class="brand-submeta">{brand.entryStatusLabel} · 最近核验：{brand.verifiedAt}</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <strong>编辑部核验边界说明：</strong>
+          {brand.featured
+            ? '「边缘节点」是机场VPN全站唯一重点主推品牌，页面注册链接包含推广参数（WWiIvxL9）。本站坚持不虚构未经登录实测的内部价格与测速数据。'
+            : `${brand.name} 为本站 12 家收录品牌之一（建档编号 ${brand.archiveCode}，按收录顺序展示，不构成性能排名）。未登录状态下不可见的内部套餐价格与节点列表均已如实标注。`}
+        </div>
+
+        <section class="prose">
+          <h2>一、品牌概况与公开入口核验</h2>
+          <p>{brand.summary}</p>
+          <p>
+            经 <strong>{brand.verifiedAt}</strong> 实测核验，{brand.name} 的官方注册入口可正常打开并加载线路检测引导。由于其用户面板采用登录后展示商品清单的机制，建议您先使用下方官方入口完成注册，再在面板商店内核对当期月付价格、流量重置日与节点倍率规则。
+          </p>
+
+          <h2>二、12 项核心档案核验表</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><th>品牌名称</th><td>{brand.name}（{brand.englishName}）</td></tr>
+                <tr><th>官方入口域名</th><td><code>{brand.officialEntry}</code></td></tr>
+                <tr><th>入口核验状态</th><td>{brand.entryStatusLabel}（{brand.verifiedAt}）</td></tr>
+                <tr><th>套餐与价格</th><td>{brand.planName}</td></tr>
+                <tr><th>流量与计费周期</th><td>{brand.monthlyTraffic} · {brand.trafficCycle}</td></tr>
+                <tr><th>节点倍率规则</th><td>{brand.trafficMultiplier}</td></tr>
+                <tr><th>线路架构信息</th><td>{brand.lineType}</td></tr>
+                <tr><th>节点地区分布</th><td>{brand.nodeRegions}</td></tr>
+                <tr><th>协议支持清单</th><td>{brand.protocols}</td></tr>
+                <tr><th>常见适配客户端</th><td>{brand.clients.join('、')}</td></tr>
+                <tr><th>在线设备数限制</th><td>{brand.concurrentDevices}</td></tr>
+                <tr><th>优惠与来源标注</th><td>{brand.promoInfo}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>三、使用特点与潜在风险识别</h2>
+          <h3>核心观察特点</h3>
+          <ul>
+            {brand.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <h3>需要注意的局限性</h3>
+          <ul>
+            {brand.limitations.map((l) => <li>{l}</li>)}
+          </ul>
+
+          <h2>四、适用场景与购买前必查步骤</h2>
+          <p><strong>适用人群：</strong>{brand.suitableFor.join('；')}。</p>
+          <ol>
+            <li><strong>坚持短周期首购试错</strong>：进入面板商店后，优先查看是否提供月付套餐，验证本地电信/联通/移动宽带在晚高峰 20:00–23:00 的表现。</li>
+            <li><strong>核对流量倍率与重置周期</strong>：确认主力地区节点是否为 1x 倍率，并使用 <a href="/tools/#cost-calculator">每GB真实成本计算器</a> 换算实际单价。</li>
+            <li><strong>提前准备开源客户端</strong>：建议桌面端使用 <a href="/articles/clash-verge-rev-guide/">Clash Verge Rev</a>，iOS 端使用 <a href="/articles/shadowrocket-guide/">Shadowrocket</a> 或 <a href="/articles/stash-guide/">Stash</a>。</li>
+            <li><strong>审阅服务条款与工单渠道</strong>：下单前确认退款说明及客服工单入口位置。</li>
+          </ol>
+
+          <h2>五、{brand.name} 常见问答</h2>
+          {brand.faq.map((item) => (
+            <details class="faq-box" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </section>
+      </div>
+
+      <aside class="brand-sidebar">
+        <div class="side-card">
+          <span class="archive-tag archive-tag--cobalt">{brand.archiveCode} · 官方入口</span>
+          <h2 style="font-size:1.18rem;margin:0.6rem 0 0.45rem;">{brand.name} 注册入口</h2>
+          <p style="font-size:0.86rem;">已保留原始注册参数，点击将在新窗口打开官方引导页。</p>
+          <a
+            href={brand.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            class:list={['btn', brand.featured ? 'btn--accent' : 'btn--primary']}
+            style="width:100%;margin-bottom:0.55rem;"
+          >
+            前往 {brand.name} 注册 ↗
+          </a>
+          <a href="/tools/#cost-calculator" class="btn btn--outline" style="width:100%;">
+            每GB成本计算器
+          </a>
+        </div>
+
+        <div class="side-card">
+          <h3 style="font-size:0.98rem;margin-bottom:0.7rem;">全部 12 家品牌档案切换</h3>
+          <ul class="sibling-list">
+            {airports.map((o) => (
+              <li>
+                <a href={`/brands/${o.slug}/`} class:list={[{ 'is-current': o.slug === brand.slug }]}>
+                  <span>{o.archiveCode} · {o.name}</span>
+                  <span>{o.slug === brand.slug ? '当前' : '→'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.15rem;
+  }
+
+  .brand-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .brand-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-header h1 {
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    margin: 0 0 0.3rem;
+  }
+
+  .brand-submeta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .callout-box {
+    background: var(--bg-mist);
+    border-left: 4px solid var(--accent-cobalt);
+    padding: 0.95rem 1.15rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.92rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .faq-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .faq-box summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink-primary);
+  }
+
+  .faq-box p {
+    margin: 0.6rem 0 0;
+    font-size: 0.94rem;
+  }
+
+  .brand-sidebar {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .side-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .sibling-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .sibling-list a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.38rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-graphite);
+  }
+
+  .sibling-list a:hover {
+    background: var(--bg-mist);
+    color: var(--accent-cobalt);
+  }
+
+  .sibling-list a.is-current {
+    background: var(--accent-cobalt-soft);
+    color: var(--accent-cobalt);
+  }
+
+  @media (min-width: 1024px) {
+    .brand-layout {
+      grid-template-columns: 1.45fr 0.55fr;
+    }
+    .brand-sidebar {
+      position: sticky;
+      top: 88px;
+    }
+  }
+</style>

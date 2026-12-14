@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '关于本站', url: '/about/' }
+];
+
+const govLinks = [
+  { title: '编辑规范', desc: '选题、内容去重准则与商业利益隔离规范。', href: '/editorial-policy/' },
+  { title: '评测方法', desc: '12 家机场品牌的四层核验流程与边界说明。', href: '/review-methodology/' },
+  { title: '数据来源说明', desc: '区分官方资料、编辑整理、实测与待核验五类标签。', href: '/data-sources/' },
+  { title: '推广链接说明', desc: '唯一主推品牌边缘节点与联盟参数披露。', href: '/disclosure/' },
+  { title: '内容纠错', desc: '过时入口、版本变更或数据误差反馈机制。', href: '/corrections/' },
+  { title: '更新记录', desc: '全站版本迭代与入口核验日志。', href: '/changelog/' }
+];
+---
+
+<BaseLayout
+  title="关于本站：机场VPN（jichangvpn.vip）定位与编辑规范 | 机场VPN"
+  description="了解机场VPN的品牌定位、12家机场品牌档案库建设原则、VPN与梯子知识体系以及编辑部透明化准则。"
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container about-grid">
+      <div class="about-main prose">
+        <span class="section-kicker">ABOUT · 关于本站</span>
+        <h1 class="section-title">关于机场VPN（<a href="/">jichangvpn.vip</a>）</h1>
+        <p style="margin-top:0.75rem;">
+          <strong>机场VPN</strong>是一座面向中文用户的网络服务档案馆与知识门户，专注于 2026–2027 机场推荐、VPN推荐、梯子选购指南、12 家机场品牌资料归档、客户端教程与网络协议排障。
+        </p>
+
+        <h2>我们解决什么问题</h2>
+        <ul>
+          <li><strong>打破信息不透明</strong>：许多推广榜单将未核实的价格、节点数甚至虚构测速写为“实测”。本站坚持区分公开入口核验状态与需要登录后确认的后台参数。</li>
+          <li><strong>理清工具边界</strong>：我们将传统商业 VPN 与分流代理机场拆开对比，帮助用户根据设备、隐私要求与预算匹配合适方案。</li>
+          <li><strong>降低配置门槛</strong>：提供面向 Clash Verge Rev、Shadowrocket、Stash、sing-box 与 Mihomo 的实操文档与故障排查指南。</li>
+        </ul>
+
+        <h2>商业披露与客观性原则</h2>
+        <p>
+          本站将 <a href="/brands/bianyuan-jiedian/">边缘节点（EdgeNova）</a> 设为全站唯一重点主推品牌，并在所有相关链接标注商业推广属性；其余 11 家品牌按建档顺序收录展示，不作无客观实测依据的评分排名。
+        </p>
+      </div>
+
+      <aside class="about-gov">
+        <h2 style="font-size:1.18rem;margin-bottom:1rem;">透明化与编辑治理文档</h2>
+        <div class="gov-cards">
+          {govLinks.map((g) => (
+            <a href={g.href} class="gov-card">
+              <h3>{g.title} →</h3>
+              <p>{g.desc}</p>
+            </a>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .about-main {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+  }
+
+  .gov-cards {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .gov-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    color: inherit;
+  }
+
+  .gov-card:hover {
+    border-color: var(--accent-cobalt);
+  }
+
+  .gov-card h3 {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+    color: var(--accent-cobalt);
+  }
+
+  .gov-card p {
+    font-size: 0.86rem;
+    margin: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+  }
+</style>

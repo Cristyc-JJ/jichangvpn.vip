@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '网络知识中心', url: '/knowledge/' }
+];
+
+const clusters = [
+  {
+    id: 'A',
+    title: 'A. 机场推荐与选购',
+    links: [
+      { label: '2026-2027机场推荐完整指南', href: '/articles/2026-2027-airport-guide/' },
+      { label: '机场排行榜与品牌选择方法', href: '/articles/airport-ranking-methodology/' },
+      { label: '机场套餐价格如何比较', href: '/articles/airport-pricing-comparison/' },
+      { label: '便宜机场与高性价比机场有什么区别', href: '/articles/cheap-vs-value-airports/' },
+      { label: '月付和年付机场怎么选择', href: '/articles/monthly-vs-annual-airports/' },
+      { label: 'IPLC与IEPL机场怎么选择', href: '/articles/iplc-iepl-airport-guide/' },
+      { label: '机场流量倍率是什么', href: '/articles/traffic-multiplier-explained/' },
+      { label: '机场购买前应该核对什么', href: '/articles/pre-purchase-checklist/' }
+    ]
+  },
+  {
+    id: 'B',
+    title: 'B. VPN 与网络工具',
+    links: [
+      { label: 'VPN和机场有什么区别', href: '/articles/vpn-vs-airport/' },
+      { label: 'VPN选购需要检查哪些隐私政策', href: '/articles/vpn-privacy-checklist/' },
+      { label: '免费VPN和付费VPN的区别', href: '/articles/free-vs-paid-vpn/' },
+      { label: 'VPN客户端功能对比', href: '/articles/vpn-clients-comparison/' },
+      { label: '电脑VPN和手机VPN如何选择', href: '/articles/pc-vs-mobile-vpn/' },
+      { label: '多设备网络工具配置指南', href: '/articles/multi-device-setup/' }
+    ]
+  },
+  {
+    id: 'D',
+    title: 'D. 客户端与设备教程',
+    links: [
+      { label: 'Clash Verge Rev完整配置教程', href: '/articles/clash-verge-rev-guide/' },
+      { label: 'Shadowrocket订阅导入指南', href: '/articles/shadowrocket-guide/' },
+      { label: 'Stash使用教程', href: '/articles/stash-guide/' },
+      { label: 'Windows 11网络代理设置', href: '/articles/windows-11-proxy-setup/' },
+      { label: 'macOS网络代理配置', href: '/articles/macos-proxy-setup/' },
+      { label: 'iPhone网络工具配置', href: '/articles/iphone-proxy-setup/' },
+      { label: 'Android订阅管理教程', href: '/articles/android-subscription-guide/' },
+      { label: 'Mihomo规则配置', href: '/articles/mihomo-rules-guide/' }
+    ]
+  },
+  {
+    id: 'E',
+    title: 'E. 网络技术与故障排查',
+    links: [
+      { label: 'IPLC和IEPL区别', href: '/articles/iplc-vs-iepl/' },
+      { label: 'BGP线路原理', href: '/articles/bgp-routing-explained/' },
+      { label: '直连、中转、专线区别', href: '/articles/direct-relay-dedicated/' },
+      { label: 'Shadowsocks协议解析', href: '/articles/protocol-shadowsocks/' },
+      { label: 'VLESS协议解析', href: '/articles/protocol-vless/' },
+      { label: 'Trojan协议解析', href: '/articles/protocol-trojan/' },
+      { label: 'Hysteria2协议解析', href: '/articles/protocol-hysteria2/' },
+      { label: 'TUN模式和系统代理', href: '/articles/tun-vs-system-proxy/' },
+      { label: '节点延迟与丢包分析', href: '/articles/latency-and-packet-loss/' },
+      { label: 'DNS异常排查', href: '/articles/dns-troubleshooting/' },
+      { label: '订阅无法更新怎么办', href: '/articles/subscription-update-failed/' },
+      { label: '节点超时怎么办', href: '/articles/node-timeout-guide/' },
+      { label: '网络晚高峰卡顿怎么排查', href: '/articles/peak-hour-lag-guide/' },
+      { label: '手机能连接电脑不能连接怎么办', href: '/articles/phone-works-pc-fails/' }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title="网络知识中心：机场选购、VPN隐私、客户端教程与技术排障 | 机场VPN"
+  description="机场VPN知识中心汇聚机场选购、VPN对比、Clash Verge Rev / Shadowrocket / Stash / Mihomo 教程与 IPLC / IEPL / VLESS / Hysteria2 技术百科。"
+  canonicalPath="/knowledge/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section" style="border-top: none;">
+    <div class="container">
+      <span class="section-kicker">KNOWLEDGE MATRIX · 知识图谱索引</span>
+      <h1 class="section-title">网络知识中心与专题索引</h1>
+      <p class="section-lead">
+        按「机场选购」「VPN与工具」「客户端配置」「网络技术与排障」四大维度组织的 36 篇独立知识文档（另有 12 篇品牌档案评测位于 <a href="/brands/">品牌档案库</a>）。
+      </p>
+
+      <div class="kn-grid">
+        {clusters.map((c) => (
+          <section class="kn-card">
+            <h2>{c.title}</h2>
+            <ul>
+              {c.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .kn-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+  .kn-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+  }
+  .kn-card h2 {
+    font-size: 1.18rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .kn-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .kn-card a {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,479 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const allArticles = await getCollection('articles');
+const siblingArticles = allArticles
+  .filter((a) => a.data.category === entry.data.category && a.id !== entry.id)
+  .slice(0, 6);
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const cjkCount = (entry.body ?? '').replace(/```[\s\S]*?```/g, '').match(/[\u4e00-\u9fff]/g)?.length ?? 0;
+const readMinutes = Math.max(3, Math.ceil(cjkCount / 450));
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '深度文章', url: '/articles/' },
+  { name: entry.data.title, url: `/articles/${entry.id}/` }
+];
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.updatedAt,
+    dateModified: entry.data.updatedAt,
+    author: { '@type': 'Organization', name: '机场VPN编辑部' },
+    publisher: { '@type': 'Organization', name: '机场VPN' }
+  }
+];
+
+if (entry.data.isHowTo) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: entry.data.title,
+    description: entry.data.description
+  });
+}
+---
+
+<BaseLayout
+  title={`${entry.data.title} | 机场VPN`}
+  description={entry.data.description}
+  canonicalPath={`/articles/${entry.id}/`}
+  ogType="article"
+  publishedTime={entry.data.updatedAt}
+  modifiedTime={entry.data.updatedAt}
+  breadcrumbs={breadcrumbs}
+  jsonLd={schemas}
+>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <article class="section" style="border-top: none;">
+    <div class="container reader-grid">
+      <!-- Left Column: Meta & Category Index -->
+      <aside class="reader-left" aria-label="文章信息与同栏目索引">
+        <div class="reader-panel">
+          <span class="archive-tag archive-tag--cobalt">{entry.data.category}</span>
+          <dl class="reader-meta-list">
+            <div>
+              <dt>预计阅读</dt>
+              <dd>约 {readMinutes} 分钟（{cjkCount} 字）</dd>
+            </div>
+            <div>
+              <dt>最近更新</dt>
+              <dd><time datetime={entry.data.updatedAt}>{entry.data.updatedAt}</time></dd>
+            </div>
+            <div>
+              <dt>编辑署名</dt>
+              <dd>机场VPN编辑部</dd>
+            </div>
+          </dl>
+          <a href="/tools/#cost-calculator" class="btn btn--outline btn--sm" style="width:100%;margin-top:0.75rem;">
+            打开每GB计算器
+          </a>
+        </div>
+
+        {siblingArticles.length > 0 && (
+          <div class="reader-panel">
+            <h2 class="reader-panel__title">同栏目延伸阅读</h2>
+            <ul class="reader-siblings">
+              {siblingArticles.map((s) => (
+                <li><a href={`/articles/${s.id}/`}>{s.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+
+      <!-- Center Column: Editorial Reading Body -->
+      <div class="reader-center">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span>
+          <a href="/articles/">深度文章</a><span>/</span>
+          <span>{entry.data.category}</span>
+        </nav>
+
+        <header class="reader-head">
+          <div class="reader-head__badges">
+            <span class="archive-tag archive-tag--cobalt">{entry.data.category}</span>
+            <span class="archive-tag">约 {readMinutes} 分钟阅读</span>
+            <span class="archive-tag">更新 {entry.data.updatedAt}</span>
+          </div>
+          <h1>{entry.data.title}</h1>
+        </header>
+
+        <!-- Summary / Key Takeaways Box -->
+        <div class="takeaways-box">
+          <strong>核心摘要与阅读重点</strong>
+          <p>{entry.data.description}</p>
+        </div>
+
+        <!-- Mobile Collapsible TOC -->
+        {tocHeadings.length > 0 && (
+          <details class="mobile-toc">
+            <summary>本文目录（{tocHeadings.length} 节）</summary>
+            <ul>
+              {tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div class="prose reader-prose" id="article-prose">
+          <Content />
+        </div>
+
+        <!-- Risk Notice & Sources -->
+        <aside class="risk-box">
+          <strong>风险与核验提示</strong>
+          <p>网络服务套餐价格、线路路由与客户端版本会随时间变化。建议在购买前优先选择月付周期试错，并在面板内确认当期倍率与退款条款。</p>
+        </aside>
+
+        <section class="reader-footer-box">
+          <div class="reader-sources">
+            <h2>资料来源</h2>
+            <ul>
+              {entry.data.sources.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+          {entry.data.related.length > 0 && (
+            <div class="reader-related">
+              <h2>相关专题与工具</h2>
+              <div class="related-links">
+                {entry.data.related.map((r) => (
+                  <a href={r.href} class="btn btn--outline btn--sm">{r.label} →</a>
+                ))}
+              </div>
+            </div>
+          )}
+          <p class="reader-changelog">更新记录：{entry.data.updatedAt} 完成 V2.0 结构化核验与内容扩写。</p>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Interactive TOC -->
+      <aside class="reader-right" aria-label="文章目录导航">
+        {tocHeadings.length > 0 && (
+          <div class="reader-panel reader-toc">
+            <h2 class="reader-panel__title">本文目录</h2>
+            <nav aria-label="章节跳转">
+              <ul class="toc-list" id="toc-list">
+                {tocHeadings.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  // Reading progress bar
+  const bar = document.getElementById('reading-progress');
+  const articleEl = document.getElementById('article-prose');
+  function updateProgress() {
+    if (!bar || !articleEl) return;
+    const rect = articleEl.getBoundingClientRect();
+    const total = articleEl.offsetHeight - window.innerHeight * 0.6;
+    const scrolled = Math.max(0, -rect.top + window.innerHeight * 0.2);
+    const pct = total > 0 ? Math.min(100, Math.max(0, (scrolled / total) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Copy button for code blocks
+  document.querySelectorAll('#article-prose pre').forEach((pre) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-code-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.textContent || pre.textContent || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '已复制';
+        setTimeout(() => (btn.textContent = '复制'), 1500);
+      } catch {
+        btn.textContent = '失败';
+      }
+    });
+    pre.appendChild(btn);
+  });
+</script>
+
+<style>
+  .reading-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #1D4ED8, #10B981);
+    z-index: 9999;
+    pointer-events: none;
+    transition: width 0.08s linear;
+  }
+
+  .reader-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .reader-left,
+  .reader-right {
+    display: none;
+  }
+
+  .reader-center {
+    min-width: 0;
+    max-width: 760px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+
+  .reader-head__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .reader-head h1 {
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    line-height: 1.22;
+    margin-bottom: 1.25rem;
+  }
+
+  .takeaways-box {
+    background: var(--bg-mist);
+    border-left: 4px solid var(--accent-cobalt);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .takeaways-box strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--accent-cobalt);
+    margin-bottom: 0.35rem;
+  }
+
+  .takeaways-box p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--ink-primary);
+  }
+
+  .mobile-toc {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-toc summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-toc ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .mobile-toc li.depth-3 {
+    padding-left: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .reader-prose :global(.copy-code-btn) {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    background: rgba(255, 255, 255, 0.14);
+    color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .risk-box {
+    margin-top: 2rem;
+    background: var(--accent-coral-soft);
+    border-left: 4px solid var(--accent-coral);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.95rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .risk-box strong {
+    display: block;
+    color: #9A3412;
+    margin-bottom: 0.25rem;
+  }
+
+  .risk-box p {
+    margin: 0;
+  }
+
+  .reader-footer-box {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .reader-footer-box h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .reader-sources ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--ink-graphite);
+  }
+
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .reader-changelog {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* Sidebars */
+  .reader-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .reader-panel__title {
+    font-size: 0.94rem;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .reader-meta-list {
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.84rem;
+  }
+
+  .reader-meta-list dt {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .reader-meta-list dd {
+    margin: 0.1rem 0 0;
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .reader-siblings,
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+  }
+
+  .reader-siblings a,
+  .toc-list a {
+    color: var(--ink-graphite);
+    display: block;
+    line-height: 1.45;
+  }
+
+  .reader-siblings a:hover,
+  .toc-list a:hover {
+    color: var(--accent-cobalt);
+  }
+
+  .toc-list li.depth-3 {
+    padding-left: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: 1024px) {
+    .reader-grid {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+    .reader-left {
+      display: block;
+      position: sticky;
+      top: 86px;
+    }
+    .mobile-toc {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1220px) {
+    .reader-grid {
+      grid-template-columns: 220px minmax(0, 1fr) 230px;
+    }
+    .reader-right {
+      display: block;
+      position: sticky;
+      top: 86px;
+    }
+  }
+</style>

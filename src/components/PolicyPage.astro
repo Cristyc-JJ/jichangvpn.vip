@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export interface Props {
+  kicker: string;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  updatedAt?: string;
+}
+
+const { kicker, title, description, canonicalPath, updatedAt = '2026-12-14' } = Astro.props;
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: title, url: canonicalPath }
+];
+---
+
+<BaseLayout title={`${title} | 机场VPN`} description={description} canonicalPath={canonicalPath} breadcrumbs={breadcrumbs}>
+  <article class="section" style="border-top: none;">
+    <div class="container policy-wrap">
+      <span class="section-kicker">{kicker}</span>
+      <h1 class="section-title">{title}</h1>
+      <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-muted);margin:0.5rem 0 1.75rem;">
+        最后更新：{updatedAt} · 站点：jichangvpn.vip
+      </p>
+      <div class="prose policy-body">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy-wrap {
+    max-width: 820px;
+  }
+  .policy-body {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-card);
+  }
+</style>

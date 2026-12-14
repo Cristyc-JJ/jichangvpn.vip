@@ -1,0 +1,17 @@
+---
+import PolicyPage from '../components/PolicyPage.astro';
+---
+<PolicyPage
+  kicker="METHODOLOGY · 评测方法"
+  title="机场评测与品牌档案核验方法"
+  description="说明机场VPN如何核验12家机场品牌的公开入口、HTTP状态、套餐公开度与客户端兼容性。"
+  canonicalPath="/review-methodology/"
+>
+  <p>本站对收录的 12 家机场品牌采用统一的四层档案核验流程：</p>
+  <ul>
+    <li><strong>第一层：公开入口可达性核验</strong> — 检查品牌注册入口的 HTTP 状态码、TLS 加密状态与页面标题。</li>
+    <li><strong>第二层：免登录信息边界识别</strong> — 若入口为线路检测或需登录后查看面板，未公开字段统一标为「未公开」或「待核验」。</li>
+    <li><strong>第三层：客户端与协议兼容整理</strong> — 根据公开技术文档整理兼容客户端建议与配置注意事项。</li>
+    <li><strong>第四层：商业排序与客观档案分离</strong> — 收录顺序不代表客观性能排名，不制造无依据的百分制榜单。</li>
+  </ul>
+</PolicyPage>
