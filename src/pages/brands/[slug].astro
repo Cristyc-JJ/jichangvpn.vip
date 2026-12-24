@@ -132,6 +132,7 @@ const articleSchema = {
           <p style="font-size:0.86rem;">已保留原始注册参数，点击将在新窗口打开官方引导页。</p>
           <a
             href={brand.registerUrl}
+            data-random-urls={brand.registerUrls ? JSON.stringify(brand.registerUrls) : undefined}
             target="_blank"
             rel="noopener noreferrer nofollow sponsored"
             class:list={['btn', brand.featured ? 'btn--accent' : 'btn--primary']}

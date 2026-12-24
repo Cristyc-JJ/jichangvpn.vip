@@ -115,5 +115,33 @@ const allSchemas = [orgSchema, websiteSchema, ...(breadcrumbSchema ? [breadcrumb
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (() => {
+        const pick = (raw) => {
+          try {
+            const list = JSON.parse(raw || '[]');
+            if (Array.isArray(list) && list.length > 0) {
+              return list[Math.floor(Math.random() * list.length)];
+            }
+          } catch {}
+          return null;
+        };
+        const apply = (el) => {
+          const next = pick(el.getAttribute('data-random-urls'));
+          if (next) el.setAttribute('href', next);
+        };
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelectorAll('a[data-random-urls]').forEach(apply);
+        });
+        document.addEventListener('click', (e) => {
+          const a = e.target instanceof Element ? e.target.closest('a[data-random-urls]') : null;
+          if (a) apply(a);
+        }, true);
+        document.addEventListener('auxclick', (e) => {
+          const a = e.target instanceof Element ? e.target.closest('a[data-random-urls]') : null;
+          if (a) apply(a);
+        }, true);
+      })();
+    </script>
   </body>
 </html>

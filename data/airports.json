@@ -10,8 +10,13 @@
     "logoType": "品牌官方 Logo",
     "monogram": "ED",
     "accentColor": "#1D4ED8",
-    "officialEntry": "https://cristyc.edgenovaaff.cc/",
-    "registerUrl": "https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9",
+    "officialEntry": "https://vip02.edgenovaaff.cc/",
+    "registerUrl": "https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9",
+    "registerUrls": [
+      "https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9",
+      "https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9",
+      "https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9"
+    ],
     "portalTitle": "edgenova 线路检测",
     "httpStatus": 200,
     "verifiedAt": "2026-12-14",

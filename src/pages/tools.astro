@@ -237,7 +237,7 @@ const breadcrumbs = [
             </div>
             <div class="filter-item__actions">
               <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">档案</a>
-              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">注册 ↗</a>
+              <a href={b.registerUrl} data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">注册 ↗</a>
             </div>
           </div>
         ))}

@@ -266,6 +266,7 @@ const itemListSchema = {
           <div class="edgenova-spread__ctas">
             <a
               href={featuredBrand.registerUrl}
+              data-random-urls={featuredBrand.registerUrls ? JSON.stringify(featuredBrand.registerUrls) : undefined}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
               class="btn btn--accent"
@@ -335,7 +336,7 @@ const itemListSchema = {
             <p class="pair-card__desc">{b.summary}</p>
             <div class="pair-card__foot">
               <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">品牌档案</a>
-              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">官方入口 ↗</a>
+              <a href={b.registerUrl} data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">官方入口 ↗</a>
             </div>
           </article>
         ))}
@@ -371,7 +372,7 @@ const itemListSchema = {
                 <td>
                   <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                     <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">详情</a>
-                    <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">注册 ↗</a>
+                    <a href={b.registerUrl} data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--primary btn--sm">注册 ↗</a>
                   </div>
                 </td>
               </tr>

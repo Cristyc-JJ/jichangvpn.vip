@@ -79,6 +79,7 @@ const itemListSchema = {
               <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">品牌档案</a>
               <a
                 href={b.registerUrl}
+                data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined}
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
                 class:list={['btn btn--sm', b.featured ? 'btn--accent' : 'btn--primary']}

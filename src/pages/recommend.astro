@@ -30,7 +30,7 @@ const breadcrumbs = [
           <p style="margin:0;max-width:60ch;">{featured.summary}</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <a href={featured.registerUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--accent">前往注册入口 ↗</a>
+          <a href={featured.registerUrl} data-random-urls={featured.registerUrls ? JSON.stringify(featured.registerUrls) : undefined} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--accent">前往注册入口 ↗</a>
           <a href={`/brands/${featured.slug}/`} class="btn btn--outline">查看档案评测</a>
         </div>
       </div>
